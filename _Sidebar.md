@@ -1,11 +1,11 @@
 # [Table of Contents](https://github.com/neilhamshaw/azure-security-workshop/wiki)
 
 ### Getting Started
-- [Account Creation](Account Creation)
+- [Account Creation](Account-Creation)
 - [Conventions Used](Conventions)
 
 ### Lab Index
-- [Lab 1 - Network Security Groups](lab-01-nsg.md)
+- [Lab 1 - Network Security Groups](lab-01-nsg)
 - [Lab 2 - Networking Logs](lab-02-networking-logs)
 - [Lab 3 - Azure Firewall](lab-03-azure-firewall)
 - [Lab 4 - Application Gateway](lab-04-app-gateway)
