@@ -1,4 +1,4 @@
-# [(]Table of Contents](https://github.com/neilhamshaw/azure-security-workshop/wiki)
+# [Table of Contents](https://github.com/neilhamshaw/azure-security-workshop/wiki)
 
 ### Getting Started
 - [Account Creation](Account Creation)
