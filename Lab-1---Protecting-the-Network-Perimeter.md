@@ -117,6 +117,8 @@ Confirm that you can RDP from the Jump Box to the SQL server and also from the B
 
 ![RDP blocked](images/lab1/RDP-blocked-from-web.PNG)
 
+[[images/lab1/RDP-blocked-from-web.PNG|alt=RDPBlocked]]
+
 An earlier test saw you try and ping the SQL server from the Jump Box. If you try this test again, despite the traffic being allowed on the Windows Firewall, the ping test should fail.
 
 << [Back to home page](/README.md)
