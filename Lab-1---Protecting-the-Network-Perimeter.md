@@ -1,4 +1,5 @@
 ## Utilising Network Security Groups (NSG)
+![RDP blocked](/images/lab1/RDP-blocked-from-web.PNG)
 
 Network Security Groups filter traffic to and from resources in an Azure virtual network. They can be applied at subnet or virtual machine level, and filter the traffic based on a set of rules.
 
