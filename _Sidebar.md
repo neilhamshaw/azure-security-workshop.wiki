@@ -1,30 +1,16 @@
-# [Table of Contents](https://github.com/samrocketman/jervis/wiki)
+# [Table of Contents](https://github.com/neilhamshaw/azure-security-workshop/wiki)
 
-### [User Guide](User-Guide)
+### [Getting Started]()
+- [Account Creation](Account Creation)
+- [Conventions](Conventions Used)
 
-- [Build overview](Build-overview)
-- [Supported languages](Supported-Languages)
-- [Supported build tools](Supported-Tools)
-- [Publish results](Publish-results)
-- Additional topics:
-  - [Matrix job support](Matrix-job-support)
-  - [Secure secrets in repositories](Secure-secrets-in-repositories)
-  - [Pipeline support](Pipeline-support)
-
-### [Admin Guide](Admin-Guide)
-
-- [Quickstart](Quickstart)
-- Background information
-  - Knowledge checklist
-  - [Required Jenkins Plugins](Required-Jenkins-Plugins)
-  - [Labels for Jenkins Agents](Labels-for-Jenkins-Agents)
-  - Key security concepts
-- Operationalize Jenkins
-  - High availability
-  - Disaster recovery
-- Extending support
-  - [platforms file spec](Specification-for-platforms-file)
-  - [toolchains file spec](Specification-for-toolchains-file)
-  - [lifecycles file spec](Specification-for-lifecycles-file)
-
-### [Development Guide](Development-Guide)
+### Lab Index
+- [lab-01-nsg](Lab 1 - Network Security Groups)
+- [lab-02-networking-logs](Lab 2 - Networking Logs)
+- [lab-03-azure-firewall](Lab 3 - Azure Firewall)
+- [lab-04-app-gateway](Lab 4 - Application Gateway)
+- [lab-05-security-centre](Lab 5 - Azure Security Centre)
+- [lab-06-storage-security](Lab 6 - Storage Security)
+- [lab-07-site-to-site-vpn](Lab 7 - Site-to-Site VPN)
+- [lab-08-azure-ad](Lab 8 - Azure Active Directory)
+- [lab-09-ddos](Lab 9 - DDoS)
