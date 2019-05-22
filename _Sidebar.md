@@ -5,7 +5,7 @@
 - [Conventions Used](Conventions)
 
 ### Lab Index
-- [Lab 1 - Network Security Groups](lab-01-nsg)
+- [Lab 1 - Network Security Groups](Lab-1---Protecting-the-Network-Perimeter)
 - [Lab 2 - Networking Logs](lab-02-networking-logs)
 - [Lab 3 - Azure Firewall](lab-03-azure-firewall)
 - [Lab 4 - Application Gateway](lab-04-app-gateway)
