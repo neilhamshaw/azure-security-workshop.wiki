@@ -1,5 +1,4 @@
 ## Utilising Network Security Groups (NSG)
-![RDP blocked](/images/lab1/RDP-blocked-from-web.PNG)
 
 Network Security Groups filter traffic to and from resources in an Azure virtual network. They can be applied at subnet or virtual machine level, and filter the traffic based on a set of rules.
 
@@ -98,7 +97,7 @@ Consider the following when creating security group rules...
 
 Follow these steps to attach the new NSG to the network interface of the SQL VM...
 
-![NSG-inbound-sql](/images/lab1/Attach-NSG-NIC.PNG)
+[[/images/lab1/Lab1-Attach-NSG-NIC.PNG|alt="Attach NSG"]]
 
 Alternatively you can use the following CLI command to make this attachment. The command references the NIC resource and attaches the security group to the NIC.
 
@@ -112,13 +111,11 @@ az network nic update --resource-group <resource-group-name> --name sql-vm1-nic1
 
 Your NSG rule set should look similar to this...
 
-![NSG-inbound-sql](/images/lab1/NSG-SQL-NIC.PNG)
+[[/images/lab1/Lab1-NSG-SQL-NIC.PNG|alt="NSG Inbound"]]
 
 Confirm that you can RDP from the Jump Box to the SQL server and also from the Business VM but not from the Web VM (you will need to RDP to the Jump Box first, then RDP to the Business and Web VMs to finally RDP to the SQL VM)
 
-![RDP blocked](images/lab1/RDP-blocked-from-web.PNG)
-
-[[/images/lab1/RDP-blocked-from-web.PNG|alt=RDPBlocked]]
+[[/images/lab1/Lab1-RDP-blocked-from-web.PNG|alt="RDP Blocked"]]
 
 An earlier test saw you try and ping the SQL server from the Jump Box. If you try this test again, despite the traffic being allowed on the Windows Firewall, the ping test should fail.
 
