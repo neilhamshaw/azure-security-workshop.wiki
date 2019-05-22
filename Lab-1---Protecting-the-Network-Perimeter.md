@@ -116,7 +116,7 @@ Your NSG rule set should look similar to this...
 Confirm that you can RDP from the Jump Box to the SQL server and also from the Business VM but not from the Web VM (you will need to RDP to the Jump Box first, then RDP to the Business and Web VMs to finally RDP to the SQL VM)
 
 ![RDP blocked](https://github.com/neilhamshaw/azure-security-workshop/blob/master/images/lab1/RDP-blocked-from-web.PNG)
-[[https://github.com/neilhamshaw/azure-security-workshop/blob/master/images/lab1/RDP-blocked-from-web.PNG|RDP Blocked]]
+[[https://github.com/neilhamshaw/azure-security-workshop/blob/master/images/lab1/RDP-blocked-from-web.PNG|alt=RDP Blocked]]
 
 An earlier test saw you try and ping the SQL server from the Jump Box. If you try this test again, despite the traffic being allowed on the Windows Firewall, the ping test should fail.
 
