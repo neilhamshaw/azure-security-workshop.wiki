@@ -1,1 +1,1 @@
-<< [Back to Home Page](/)
+<< [Back to Home Page](https://github.com/neilhamshaw/azure-security-workshop/wiki)
