@@ -1,28 +1,47 @@
 # Lab 3 - Control outbound security traffic with Azure Firewall
 
-## Lab Overview
+Azure Firewall is a stateful firewall as a service, with high availability and cloud scalability built-in. The primary use case for the Azure Firewall is to centrally create, enforce and log application and network policies to protect Azure Virtual Network resources. It provides Source Network Address Translation (SNAT) and is integrated with Azure Monitor for logging and analytics.
 
-Azure Firewall is a stateful firewall as a service, with high availability and cloud scalability built-in. The primary use case for the Azure Firewall is to centrally create, enforce and log application and network policies. As the **first version** of the product, the firewall is focused on **securing outbound flows by FQDN whitelisting/blacklisting**. It provides source network address translation and it is integrated with Azure Monitor for logging and analytics.
+[[/images/lab3/Lab3-firewall-threat.PNG|alt="Firewall Threat"]]
 
 ### 3.1 - Create a subnet for the firewall
 
-The cloud firewall needs to have a dedicated subnet within your VNet named **AzureFirewallSubnet**. 
+For an Azure Firewall to function with a Virtual Network, a dedicated subnet called **AzureFirewallSubnet** must be created within the VNet. This is currently a fixed requirement. 
 
-On the portal create a new subnet in the **ra-ntier-vnet** VNet named **AzureFirewallSubnet** with the IP address space of **10.0.6.0/24**.
+On the Azure Portal create a new subnet in the **production-vnet** Virtual Network named **AzureFirewallSubnet** with the IP address space of **10.0.5.0/24**.
 
-Alternatively, run the following CLI command to create the subnet:
+Alternatively, running the following CLI command to create the subnet:
 
-```PowerShell
-az network vnet subnet create --address-prefix 10.0.3.0/24 --name AzureFirewallSubnet --resource-group <resource-group-name> --vnet-name ra-ntier-vnet
+Parameters:
+
+- **--address-prefix**: IPv4 CIDR address range for the required subnet
+- **--name**: This property is the name of the subnet and for Azure Firewall, it *must* be called **AzureFirewallSubnet**
+- **--resource-group**: The resource group used throughout this workshop
+- **--vnet-name**: The name of the Virtual Network that the firewall will protect
+
 ```
+az network vnet subnet create --address-prefix 10.0.5.0/24 --name AzureFirewallSubnet --resource-group <resource-group-name> --vnet-name production-vnet
+```
+
+Once the command has completed the resource properties will be displayed in the Cloud Shell. In addition, review the subnet list against the **production-vnet** resource...
+
+[[/images/lab3/Lab3-vnet-subnet-list.PNG|alt="VNet Subnet List"]]
 
 ### 3.2 - Create the firewall
 
-On the Azure Portal, click **Create a resource**, **Networking**, and look for **Firewall**. Configure the firewall as per the image below...
+Once the subnet has been created in the previous step, the Azure Firewall can be deployed. From the Azure Portal
+1. Click **Create a resource**
+2. Enter **Firewall** in the **Search the Marketplace** field and select **Firewall** from the drop-down options list.
+3. Click **Create** on the next screen
+4. Configure the values for the new firewall as per the image below.
 
-![firewall](/images/firewall.PNG)
+    **Please note** that the **Subscription** and **Resource group** values in the image are for demonstration purposes. Click the **Resource group** drop-down and select the Resource Group created for the workshop.
 
-Once the firewall object is created, view the properties of the firewall and take a note of the private IP address.
+    [[/images/lab3/Lab3-firewall-config.PNG|alt="Firewall Config"]]
+
+Deployment time can typically take about ten minutes. On completion, view the properties of the Firewall and take a note of the **Private IP address**. This IP address will be used at a later time.
+
+<<Image here>>
 
 ### 3.3 Routing the web-tier traffic
 We will work on the Web VM, and we will set the default route of the web-tier subnet to send all traffic through the firewall.

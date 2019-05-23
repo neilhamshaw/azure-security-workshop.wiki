@@ -6,26 +6,38 @@ Further information on network security groups (NSG) can be found in the Azure d
 
 [https://docs.microsoft.com/en-us/azure/virtual-network/security-overview](https://docs.microsoft.com/en-us/azure/virtual-network/security-overview)
 
-The infrastructure we have deployed is wide open for access, from a security point of view. All traffic can flow between all subnets and all servers. For example:
+The infrastructure we have deployed (as we have deployed it) is wide open for access, and poses a security risk. All traffic can flow between all subnets and all servers. For example:
 
-- Anybody can remotely access the web server if they know the Public IP address using Remote Desktop tools
-- If a user gained remote access to the web server, they can get remote access to the database server (the user will be able to find the credentials )
+- Anybody can attempt to remotely access the web server using Remote Desktop tools if they know the server Public IP address
+- If a user gained remote access to the Web Server, they can attempt to get remote access to the database server (the user will be able to find the credentials) or run remote services.
 
-The only thing preventing access to the Windows servers is the Windows Firewall.
+The only thing currently preventing access to uncommon ports on the Windows servers is the Windows Firewall.
 
 We can use Network Security Groups as a method to protect/restrict traffic to resources. In the N-tier architecture shown, the web tier should not communicate directly with any resource in the database tier. To enforce this, security needs to be put in place which blocks all but the necessary incoming traffic from the web tier subnet *to* the database subnet. This can be done using a security group.
 
 ### 1.2 - Creating the security group
 This section creates the security group and the relevant rules to protect the database tier.
 
-1. In the VS Code terminal, enter the following CLI command to create a security group named **SQL-NSG**
+1. Back in the Azure Portal Cloud Shell, enter the following CLI command to create a Network Security Group named **SQL-NSG** in the Resource Group created earlier. NSGs are considered a networking resource, so the **network** element of the Azure CLI is used:
+
+    Parameters:
+
+    - **--name**: The name of the security group. In this case, **SQL-NSG**
+    - **--resource-group**: Your Resource Group created during the initial setup
+    - **--location**: The region to deploy the resource in. Enter **westeurope**
+
     ```
     az network nsg create --name SQL-NSG --resource-group <resource-group-name> --location <location>
     ```
 
-    When the command completes, the terminal will output all properties of the security group, and you can also see the new NSG in the Azure console.
+    When the command completes, the terminal will output all properties of the security group (too many to list here), and you can also see the new NSG in the Azure console. There are one or two ways to locate resources quickly:
+    
+    1. In the search bar at the top of the Azure Portal, search for **SQL-NSG** and click on the resource.
+    2. Click **All resources** from the menu bar on the left, and locate the resource in the list. If the resource list is too long, apply filters to the list in the **All resources** pane:
 
-    By default, a security group will be pre-populated with three **inbound** rules (in order of execution):
+    [[/images/lab1/Lab1-resource-filters.PNG|alt="Resource Filters"]]
+
+    Checking the **Overview** details of the **SQL-NSG** group will show that, by default, a network security group will be pre-populated with three **inbound** rules (in order of execution):
     1. allow any VNet to VNet traffic
     2. allow any traffic from the Azure load balancer to the VNet
     3. deny all inbound traffic (that does not match any other rule)
@@ -35,18 +47,26 @@ This section creates the security group and the relevant rules to protect the da
     2. allow all traffic outbound to the Internet
     3. deny all outbound traffic
 
-    You can view these rules in the Azure Console by selecting the security group object within the Resource Group, and also by running this CLI command:
+    These rules can also be shown by running this CLI command (notice the **show** parameter which fetches the resource details rather than **create** used above):
+
+    Parameters:
+
+    - **--resource-group**: Your Resource Group created during the initial setup
+    - **--name**: The name of the security group, **SQL-NSG**
+    - **--query**: The CLI has a query function/parameter which filters the output of the command to a specific property. Adding **defaultSecurityRules[]** will show all of the default rules in the output.
+    - **--output**: This parameter describes how to format the output. The default output is in **JSON** format but allowed values are: `json, jsonc, table, tsv, yaml or none`
+
     ```
     az network nsg show --resource-group <resource-group-name> --name SQL-NSG --query "defaultSecurityRules[]" --output table
     ```
 
-    These rules cannot be deleted. What we *can* do however, is create a new series of rules in the security group with a **higher priority** (a higher execution order) to filter the traffic before the default rules are evaluated.
+    These rules cannot be deleted. What we *can* do however, is create a new series of rules in the security group with a **higher priority** (a higher execution order) to filter the traffic *before* the default rules are evaluated. The next steps will cover this.
 
 2.  Allow inbound traffic from the business tier subnet.
 
     Create a new rule within your new security group. Like typical firewall rules, security group rules are based on information about the source, destination, protocol, port and action (allow/deny).
 
-    This rule will allow any traffic into the database tier from the business tier. This is done by specifying the CIDR of the business tier subnet (10.0.2.0/24) as the source. Any resource within this subnet can communicate with the database tier.
+    This rule will allow any traffic into the database tier from the business tier. This is done by specifying the CIDR of the business tier subnet (10.0.2.0/24) as the source. Any resources/VMs within this subnet can communicate with the database tier. **Please note** that this can be further tied down to specific VMs and this is covered later in this lab.
 
     ```
     az network nsg rule create --name AllowFromBiz --nsg-name SQL-NSG --priority 110 --resource-group <resource-group-name> --description "Allow all traffic from the Business Tier" --access Allow --direction Inbound --source-address-prefix 10.0.2.0/24 --source-port-ranges * --protocol * --destination-address-prefix * --destination-port-ranges *
@@ -118,7 +138,3 @@ Confirm that you can RDP from the Jump Box to the SQL server and also from the B
 [[/images/lab1/Lab1-RDP-blocked-from-web.PNG|alt="RDP Blocked"]]
 
 An earlier test saw you try and ping the SQL server from the Jump Box. If you try this test again, despite the traffic being allowed on the Windows Firewall, the ping test should fail.
-
-<< [Back to home page](/README.md)
-
-<< [Back to Lab Index](README.md) . . . . . [Next Lab](lab-02-networking-logs.md) >>
