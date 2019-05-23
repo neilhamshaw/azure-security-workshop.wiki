@@ -25,7 +25,7 @@ az network vnet subnet create --address-prefix 10.0.5.0/24 --name AzureFirewallS
 
 Once the command has completed the resource properties will be displayed in the Cloud Shell. In addition, review the subnet list against the **production-vnet** resource...
 
-[[/images/lab3/Lab3-vnet-subnet-list.png|alt="VNet Subnet List"]]
+[[/images/lab3/Lab3-vnet-subnet-list.PNG|alt="VNet Subnet List"]]
 
 ### 3.2 - Create the firewall
 
@@ -33,15 +33,15 @@ Once the subnet has been created in the previous step, the Azure Firewall can be
 1. Click **Create a resource**
 2. Enter **Firewall** in the **Search the Marketplace** field and select **Firewall** from the drop-down options list.
 3. Click **Create** on the next screen
-4. Configure the values for the new firewall as per the image below.
+4. Configure the values for the new Azure Firewall as per the image below.
 
-    **Please note** that the **Subscription** and **Resource group** values in the image are for demonstration purposes. Click the **Resource group** drop-down and select the Resource Group created for the workshop.
+    **Please note**: The **Subscription** and **Resource group** values in the image are for demonstration purposes. Click the **Resource group** drop-down and select the Resource Group created for the workshop.
 
-    [[/images/lab3/Lab3-firewall-config.png|alt="Firewall Config"]]
+    [[/images/lab3/Lab3-firewall-config.PNG|alt="Firewall Config"]]
 
 Deployment time can typically take about ten minutes. On completion, view the properties of the Firewall and take a note of the **Private IP address**. This IP address will be used at a later time.
 
-<<Image here>>
+[[/images/lab3/Lab3-firewall-private-ip.PNG|alt="Firewall Config"]]
 
 ### 3.3 Routing the web-tier traffic
 We will work on the Web VM, and we will set the default route of the web-tier subnet to send all traffic through the firewall.
