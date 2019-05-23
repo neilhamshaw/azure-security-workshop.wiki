@@ -2,7 +2,7 @@
 
 Azure Firewall is a stateful firewall as a service, with high availability and cloud scalability built-in. The primary use case for the Azure Firewall is to centrally create, enforce and log application and network policies to protect Azure Virtual Network resources. It provides Source Network Address Translation (SNAT) and is integrated with Azure Monitor for logging and analytics.
 
-[[/images/lab3/Lab3-firewall-threat.PNG|alt="Firewall Threat"]]
+[[/images/lab3/Lab3-firewall-threat.png|alt="Firewall Threat"]]
 
 ### 3.1 - Create a subnet for the firewall
 
@@ -25,7 +25,7 @@ az network vnet subnet create --address-prefix 10.0.5.0/24 --name AzureFirewallS
 
 Once the command has completed the resource properties will be displayed in the Cloud Shell. In addition, review the subnet list against the **production-vnet** resource...
 
-[[/images/lab3/Lab3-vnet-subnet-list.PNG|alt="VNet Subnet List"]]
+[[/images/lab3/Lab3-vnet-subnet-list.png|alt="VNet Subnet List"]]
 
 ### 3.2 - Create the firewall
 
@@ -37,7 +37,7 @@ Once the subnet has been created in the previous step, the Azure Firewall can be
 
     **Please note** that the **Subscription** and **Resource group** values in the image are for demonstration purposes. Click the **Resource group** drop-down and select the Resource Group created for the workshop.
 
-    [[/images/lab3/Lab3-firewall-config.PNG|alt="Firewall Config"]]
+    [[/images/lab3/Lab3-firewall-config.png|alt="Firewall Config"]]
 
 Deployment time can typically take about ten minutes. On completion, view the properties of the Firewall and take a note of the **Private IP address**. This IP address will be used at a later time.
 
