@@ -38,6 +38,8 @@ Once the command has completed the resource properties will be displayed in the 
 ### 3.2 - Firewall Public IP address
 
 
+
+
 ### 3.3 - Create the firewall
 
 Once the subnet has been created in the previous step, the Azure Firewall can be deployed. From the Azure Portal
