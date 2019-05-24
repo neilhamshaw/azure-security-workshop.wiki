@@ -4,9 +4,17 @@ Azure Firewall is a stateful firewall as a service, with high availability and c
 
 [[/images/lab3/Lab3-firewall-threat.png|alt="Firewall Threat"]]
 
-### 3.1 - Create a subnet for the firewall
+## Configuring the Azure Firewall
 
-For an Azure Firewall to function with a Virtual Network, a dedicated subnet called **AzureFirewallSubnet** must be created within the VNet. This is currently a fixed requirement. 
+## Preliminary steps
+
+For an Azure Firewall to work with a Virtual Network, a dedicated subnet called **AzureFirewallSubnet** must be created within the VNet. This is a fixed requirement.
+
+In addition, the Azure Firewall requires a static public IP address for the virtual network resources allowing external firewalls to identify traffic originating from your Azure VNet.
+
+The subnet and Public IP address *can* be created as part of the Firewall setup steps in section 3.3 if done via the Azure portal, so feel free to jump to this step if the preferred route is to configure this through the user interface. However, if the firewall creation is handled by code, typically the dependent resources would need to be created first. This is covered in section 3.1 for the subnet, and section 3.2 for the Public IP address. 
+
+### 3.1 - Create the dedicated subnet for the firewall
 
 On the Azure Portal create a new subnet in the **production-vnet** Virtual Network named **AzureFirewallSubnet** with the IP address space of **10.0.5.0/24**.
 
@@ -27,7 +35,10 @@ Once the command has completed the resource properties will be displayed in the 
 
 [[/images/lab3/Lab3-vnet-subnet-list.PNG|alt="VNet Subnet List"]]
 
-### 3.2 - Create the firewall
+### 3.2 - Firewall Public IP address
+
+
+### 3.3 - Create the firewall
 
 Once the subnet has been created in the previous step, the Azure Firewall can be deployed. From the Azure Portal
 1. Click **Create a resource**
@@ -43,7 +54,7 @@ Deployment time can typically take about ten minutes. On completion, view the pr
 
 [[/images/lab3/Lab3-firewall-private-ip.PNG|alt="Firewall Config"]]
 
-### 3.3 Routing the web-tier traffic
+### 3.4 Routing the web-tier traffic
 We will work on the Web VM, and we will set the default route of the web-tier subnet to send all traffic through the firewall.
 
 1. Create a new Route Table
@@ -91,7 +102,7 @@ We will work on the Web VM, and we will set the default route of the web-tier su
 
     You may notice that the CLI method attaches the route table to the subnet inside the VNet using the 'network vnet' command subset, rather than setting this as a property on the route table object itself.
 
-### 3.4 - Create application rules
+### 3.5 - Create application rules
 
 We will write a simple rule to enable web traffic to *github.com* and block anything else. The rule uses the CIDR of the web subnet as the source address, allowing any resources within that tier access to *github.com*. Therefore existing *and* future VMs will be allowed to communicate via this rule.
 
@@ -119,7 +130,7 @@ After a short time the new application rule will appear in the firewall.
 
 *You can override this build-in infrastructure rule collection by creating a 'deny all' application rule collection which is processed last. It will always be processed before the infrastructure rule collection. Anything not in the infrastructure rule collection is denied by default.*
 
-### 3.5 - Configure network rules
+### 3.6 - Configure network rules
 
 The idea is to permit DNS traffic to our DNS server to go through the Firewall (from a Level3/Level4 perspective).
 
@@ -149,6 +160,8 @@ Try going to another site, this action should be blocked:
 
 ![bbc blocked](/images/bbc.PNG)
 
-<< [Back to home page](/README.md)
+## Further Reading
 
-<< [Previous Lab](lab-02-networking-logs.md) . . . . . [Next Lab](lab-04-app-gateway.md) >>
+For more information on Azure Firewall, please refer to the Microsoft Azure Firewall Documentation available at this address:
+
+[https://azure.microsoft.com/en-us/services/azure-firewall/](https://azure.microsoft.com/en-us/services/azure-firewall/)
