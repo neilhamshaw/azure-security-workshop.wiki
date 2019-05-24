@@ -1,4 +1,4 @@
-# Control outbound security traffic with Azure Firewall
+## Control outbound security traffic with Azure Firewall
 
 Azure Firewall is a stateful firewall as a service, with high availability and cloud scalability built-in. The primary use case for the Azure Firewall is to centrally create, enforce and log application and network policies to protect Azure Virtual Network resources. It provides Source Network Address Translation (SNAT) and is integrated with Azure Monitor for logging and analytics.
 
