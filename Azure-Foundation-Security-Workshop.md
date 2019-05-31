@@ -130,7 +130,7 @@ The ouput of this command will show details of your Azure account and active Sub
 
 ---
 
-**WORKSHOP TIP:** Copy and paste the **id** property value from the output into a new Notepad window. This is the Subscription ID which will be used in some of the commands during the workshop labs.
+**WORKSHOP TIP:** Copy and paste the **id** property value from the output above into a new Notepad / text editor window. This is the Subscription ID for the account you are using, which will be used in some of the commands during the workshop labs.
 
 ---
 
