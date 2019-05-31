@@ -94,9 +94,9 @@ To configure Cloud Shell:
         - The name cannot contain two consecutive hyphens
     - Click **Create Storage**. The system will provision your storage account for the Cloud Shell and attempt to create a new shell session.
 
-    [[/images/homepage/introCloudShellAdvanced.png|alt="Cloud Shell Advanced"]]
+        [[/images/homepage/introCloudShellAdvanced.png|alt="Cloud Shell Advanced"]]
 
-    When successfull a command prompt will appear within the bottom half of the Azure window:
+- When successfull a command prompt will appear within the bottom half of the Azure window:
 
     [[/images/homepage/introCloudShellCreated.png|alt="Cloud Shell Created"]]
 
