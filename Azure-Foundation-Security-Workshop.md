@@ -224,7 +224,4 @@ Deployment progress can be checked from the Azure Portal using the following ste
 
   ![RGDeploymentDetails](images/homepage/RGDeploymentDetails.png)
 
-Once deployed, [proceed to the workshop labs](/labs/README.md).
-
-Some notes about the template:
-- Parameter defaults
+Once deployed, [proceed to the workshop labs](Lab-1.-Protecting-the-Network-Perimeter).
