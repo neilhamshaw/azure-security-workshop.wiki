@@ -4,7 +4,7 @@ This series of hands-on labs provides an insight into some of the basic approach
 
 The workshop is based on an architecture which is a simplified version of the **[Microsoft Azure Reference Architecture](https://docs.microsoft.com/en-us/azure/architecture/reference-architectures/n-tier/n-tier-sql-server)** to deploy an **N-Tier application**. For the benefit of simplification and cost saving, various resources and tiers have been removed to speed up the process of deployment.
 
-![ReferenceArchitecture](images/homepage/VM-Reference-Architecure.png)
+![Reference Architecture](images/homepage/VM-Reference-Architecure.png)
 
 The template will not deploy:
 
