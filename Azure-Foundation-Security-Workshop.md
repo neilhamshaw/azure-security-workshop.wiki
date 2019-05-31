@@ -2,16 +2,16 @@ Welcome to the Azure Security Workshop.
 
 This series of hands-on labs provides an insight into some of the basic approaches to securing your Microsoft Azure Cloud environment.
 
-The workshop is based on an architecture which is a simplified version of the **[Microsoft Azure Reference Architecture](https://docs.microsoft.com/en-us/azure/architecture/reference-architectures/n-tier/n-tier-sql-server)** to deploy an **N-Tier application**. For the benefit of simplification and cost saving, various resources and tiers have been removed to speed up the process of deployment.
+The workshop is based on a simplified version of the **[Microsoft Azure Reference Architecture](https://docs.microsoft.com/en-us/azure/architecture/reference-architectures/n-tier/n-tier-sql-server)** to deploy an **N-Tier application**. For the benefit of simplification and cost saving, various resources and tiers have been removed to speed up the process of deployment.
 
 ![ReferenceArchitecture](images/homepage/VM-Reference-Architecture.png)
 
-The template will not deploy:
+As such, when the template is deployed, the following resources will not be included:
 
 - The Active Directoy subnet/VMs
-- VMs in an availability set
+- VMs in Availability Sets
 - The Load Balancers or Application Gateway (although there is a section on this in the workshop)
-- Multiple servers in each tier. Only one per tier is deployed
+- Multiple servers in each tier. Only one VM per tier is deployed
 
 ## Before you begin
 
@@ -63,7 +63,15 @@ The Azure Pass setup should take you to the Azure Portal but if it does not, ope
 
 ### 4. Configure Azure Cloud Shell
 
-The workshop labs use a combination of Azure CLI and Powershell commands which can be run directly in the Azure Portal using the Azure Cloud Shell.
+The workshop labs use a combination of Azure CLI and Powershell commands which can be run directly in the Azure Portal using the Azure Cloud Shell. Azure Cloud Shell is an in-browser command line experience which removes the need for any local computer configuration/setup, and connects directly into your Azure environment.
+
+For more information on Azure Cloud Shell, please refer to the Microsoft Azure documentation on the topic here: [https://azure.microsoft.com/en-gb/features/cloud-shell/](https://azure.microsoft.com/en-gb/features/cloud-shell/)
+
+Initiating the Cloud Shell will create the following resources:
+
+- A Resource Group containing the resources required to run the Cloud Shell components
+- A Storage Account to maintain state and persist files
+- A file share which can be mounted into the Cloud Shell
 
 #### 4.1 Configure Cloud Shell:
 
@@ -145,6 +153,8 @@ Please refer to [https://docs.microsoft.com/en-us/azure/azure-resource-manager/r
 
 Run the following command to create a Resource Group, providing your own Resource Group name for the **--name** parameter. This Resource Group will be used throughout the workshop and is a container inside which all Azure resources will be created. When considering a name for the Resource Group, make it something useful such as **workshop-resources**, **my-resource-group** or similar. 
 
+---
+
 Parameters:
 
 - **--location**: westeurope
@@ -153,6 +163,8 @@ Parameters:
 ```
 az group create --location <location> --name <resource-group-name>
 ```
+
+---
 
 The output from the command will appear similar to this...
 
@@ -172,15 +184,24 @@ The output from the command will appear similar to this...
 
 #### 5.2 Deploy the template into the Resource Group
 
-The template for the initial deployment is the [security-workshop-template.json](https://github.com/neilhamshaw/azure-security-workshop/blob/master/templates/security-workshop-template.json) file, and can be deployed by running the command below, which creates a Resource Group deployment in the **West Europe** Azure region. **Please note:** the link to the file on the repository (as the value for the **template-uri** parameter) links to the 'raw' version of the template, which is a pure text version of the file without any GitHub formatting.
+The template for the initial deployment is the [security-workshop-template.json](https://github.com/neilhamshaw/azure-security-workshop/blob/master/templates/security-workshop-template.json) file, and can be deployed by running the command below. This initiates a Resource Group deployment in the **West Europe** Azure region.
+
+**Please note:** the link to the file on the repository (as the value for the **template-uri** parameter) links to the 'raw' version of the template, which is a pure text version of the file without any GitHub formatting.
+
+---
 
 Parameters:
 
 - **--resource-group**: the name of the Resource Group created above
+- **--name**: The name for this deployment. The example shown below is set to **Lab-Deployment**
+- **--template-uri**: This is the location for the ARM Template used to build the lab environment
+- **--parameters**: Paremeters can be passed into a template if required in several ways. This example uses the command line method. The value is written as JSON and in this case, passes in a parameter for the region these resources will be deployed in to.
 
 ```
 az group deployment create --resource-group <resource-group-name> --name Lab-Deployment --template-uri https://raw.githubusercontent.com/neilhamshaw/azure-security-workshop/master/templates/security-workshop-template.json  --parameters '{"location": { "value": "westeurope" } }'
 ```
+
+---
 
 The deployment typically takes around 15 minutes to complete.
 
