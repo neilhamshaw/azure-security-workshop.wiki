@@ -6,6 +6,8 @@ The workshop is based on an architecture which is a simplified version of the **
 
 [[/images/homepage/VM-Reference-Architecture.png|alt="Reference Architecture"]]
 
+![Reference Architecture](images/homepage/VM-Reference-Architecture.png)
+
 The template will not deploy:
 
 - The Active Directoy subnet/VMs
@@ -65,7 +67,7 @@ The Azure Pass setup should take you to the Azure Portal but if it does not, ope
 
 The workshop labs use a combination of Azure CLI and Powershell commands which can be run directly in the Azure Portal using the Azure Cloud Shell.
 
-To configure Cloud Shell:
+#### 4.1 Configure Cloud Shell:
 
 - On the Azure Portal, click the **Cloud Shell** link on the very top bar of the portal screen. The Cloud Shell window will open in the bottom half of the screen.
 
@@ -96,37 +98,43 @@ To configure Cloud Shell:
 
         [[/images/homepage/introCloudShellAdvanced.png|alt="Cloud Shell Advanced"]]
 
-- When successfull a command prompt will appear within the bottom half of the Azure window:
+When successfull a command prompt will appear within the bottom half of the Azure window:
 
-    [[/images/homepage/introCloudShellCreated.png|alt="Cloud Shell Created"]]
+[[/images/homepage/introCloudShellCreated.png|alt="Cloud Shell Created"]]
 
-- Test the new shell by running the following command to list Resource Groups in your Azure Subscription.
+#### 4.2 Testing the new shell
 
-    ```
-    az account list
-    ```
+The new Cloud Shell can be tested by running the following command to list Resource Groups in your Azure Subscription.
 
-    The ouput of this command will show details of your Azure account and active Subscription...
+```
+az account list
+```
 
-    ```
-    [
-      {
-        "cloudName": "AzureCloud",
-        "id": "a9283e63-30c3-4f95-u253-29a1d38bbc1c",
-        "isDefault": true,
-        "name": "Your Azure Subscription",
-        "state": "Enabled",
-        "tenantId": "99389de2-36bb-4f5c-512c-d5edda836d1",
-        "user": {
-          "cloudShellID": true,
-          "name": "myself@mycompany.org",
-          "type": "user"
-        }
-      }
-    ]
-    ```
+The ouput of this command will show details of your Azure account and active Subscription...
 
-    **WORKSHOP TIP:** Copy and paste the **id** property value from the output into a new Notepad window. This is the Subscription ID which will be used in some of the commands during the workshop labs.
+```
+[
+    {
+    "cloudName": "AzureCloud",
+    "id": "a9283e63-30c3-4f95-u253-29a1d38bbc1c",
+    "isDefault": true,
+    "name": "Your Azure Subscription",
+    "state": "Enabled",
+    "tenantId": "99389de2-36bb-4f5c-512c-d5edda836d1",
+    "user": {
+        "cloudShellID": true,
+        "name": "myself@mycompany.org",
+        "type": "user"
+    }
+    }
+]
+```
+
+---
+
+**WORKSHOP TIP:** Copy and paste the **id** property value from the output into a new Notepad window. This is the Subscription ID which will be used in some of the commands during the workshop labs.
+
+---
 
 ### 5. Deploy the base architecture (time to complete: 10 to 15 min)
 The resources to build the architecture shown above can be deployed via a script, known as a template. Azure Resource Manager (ARM) Templates are JSON formatted files which describe Azure Infrastructure as code, allowing for consistent and repeatable deployments.
@@ -166,7 +174,7 @@ The output from the command will appear similar to this...
 
 #### 5.2 Deploy the template into the Resource Group
 
-The template for the initial deployment is the [security-workshop-template.json](/templates/security-workshop-template.json) file, and can be deployed by running the command below, which creates a Resource Group deployment in the **West Europe** Azure region. **Please note:** the link to the file on the repository (as the value for the **template-uri** parameter) links to the 'raw' version of the template, which is a pure text version of the file without any GitHub formatting.
+The template for the initial deployment is the [security-workshop-template.json](https://github.com/neilhamshaw/azure-security-workshop/blob/master/templates/security-workshop-template.json) file, and can be deployed by running the command below, which creates a Resource Group deployment in the **West Europe** Azure region. **Please note:** the link to the file on the repository (as the value for the **template-uri** parameter) links to the 'raw' version of the template, which is a pure text version of the file without any GitHub formatting.
 
 Parameters:
 
