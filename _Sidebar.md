@@ -3,6 +3,7 @@
 ### Getting Started
 - [Account Creation](Account-Creation)
 - [Conventions Used](Azure-Foundation-Security-Workshop#conventions-and-formatting)
+- [Getting Set Up](Azure-Foundation-Security-Workshop#getting-set-up)
 ### Lab Index
 - [Lab 1 - Network Security Groups](Lab-1.-Protecting-the-Network-Perimeter)
 - [Lab 2 - Networking Logs](lab-02-networking-logs)
