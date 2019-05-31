@@ -2,7 +2,7 @@
 
 ### Getting Started
 - [Account Creation](Account-Creation)
-- [Conventions Used](Conventions)
+- [Conventions Used](Conventions-and-Formatting)
 
 ### Lab Index
 - [Lab 1 - Network Security Groups](Lab-1---Protecting-the-Network-Perimeter)
