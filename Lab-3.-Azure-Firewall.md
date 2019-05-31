@@ -6,11 +6,11 @@ Azure Firewall is a stateful firewall as a service, with high availability and c
 
 ## Configuring the Azure Firewall
 
-## Preliminary steps
+### Preliminary steps
 
 For an Azure Firewall to work with a Virtual Network, a dedicated subnet called **AzureFirewallSubnet** must be created within the VNet. This is a fixed requirement.
 
-In addition, the Azure Firewall requires a static public IP address for the virtual network resources allowing external firewalls to identify traffic originating from your Azure VNet.
+In addition, the Azure Firewall requires a static Public IP address for the virtual network resources allowing external firewalls to identify traffic originating from your Azure VNet, and as a destination address for incoming traffic to protected resources using Destination Network Address Translation (DNAT).
 
 The subnet and Public IP address *can* be created as part of the Firewall setup steps in section 3.3 if done via the Azure portal, so feel free to jump to this step if the preferred route is to configure this through the user interface. However, if the firewall creation is handled by code, typically the dependent resources would need to be created first. This is covered in section 3.1 for the subnet, and section 3.2 for the Public IP address. 
 
