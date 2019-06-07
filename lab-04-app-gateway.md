@@ -57,7 +57,7 @@ Next, follow these steps to kick off the deployment...
 
 9. Tick the box to agree to the terms and conditions, and click on **Purchase**. This will start the deployment of the Application Gateway.
 
-The creation of the Application Gateway will take approximately x minutes
+The creation of the Application Gateway will take approximately 15-20 minutes.
 
 Also, you may see that the AppGateway doesn't have a public IP address after it says 'finished'. We use dynamic IP address for the AppGW and the assignment of the address will take a few minutes so bear in mind that!
 
