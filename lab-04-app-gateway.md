@@ -25,13 +25,13 @@ Next, follow these steps to kick off the deployment...
 
 2. On the **New** panel, enter **Template deployment** in the **Search the Marketplace** field. The option **Template deployment (deploy using custom templates)** should pre-populate as you type. Select this option.
 
-    ![AppGWMarketplace](images/lab4/Lab4-marketplace.png)
+    ![AppGWMarketplace](images/lab4/Lab4-Marketplace.png)
 
 3. Click **Create** on the next screen to begin the creation process.
 
 4. Complete the **Resource group** drop-down by selecting the Resource Group used for the workshop. This should pre-populate (and disable) the **Location** field.
 
-   ![TemplateBasics](images/lab4/Lab4-templatebasics.png)
+   ![TemplateBasics](images/lab4/Lab4-TemplateBasics.png)
 
 5. Click the **Edit Template** button (highlighted on the image above). This switches the window to the template editor. The screen gives several options for entering template information:
 
@@ -53,7 +53,7 @@ Next, follow these steps to kick off the deployment...
 
 The Application Gateway will be deployed into it's own subnet, with the Web Application Firewall enabled in Detection mode.
 
-   ![TemplateBasics](images/lab4/Lab4-templatesettings.png)
+   ![TemplateSettings](images/lab4/Lab4-TemplateSettings.png)
 
 9. Tick the box to agree to the terms and conditions, and click on **Purchase**. This will start the deployment of the Application Gateway.
 
