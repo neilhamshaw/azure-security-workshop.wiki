@@ -43,9 +43,9 @@ Once the command has completed the resource properties will be displayed in the 
 ### 3.3 - Create the firewall
 
 Once the subnet has been created in the previous step, the Azure Firewall can be deployed. From the Azure Portal
-1. Click **Create a resource**
+1. Click **Create a resource**.
 2. Enter **Firewall** in the **Search the Marketplace** field and select **Firewall** from the drop-down options list.
-3. Click **Create** on the next screen
+3. Click **Create** on the next screen.
 4. Configure the values for the new Azure Firewall as per the image below.
 
     **Please note**: The **Subscription** and **Resource group** values in the image are for demonstration purposes. Click the **Resource group** drop-down and select the Resource Group created for the workshop.

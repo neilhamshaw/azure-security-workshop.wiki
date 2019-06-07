@@ -44,7 +44,17 @@ If a Resource Group had been created called **workshop-resource-group**, the _ac
 az group show --resource-group workshop-resource-group
 ```
 
-## Getting set up
+## Our one ask of you...
+
+### Platform changes
+
+The Azure platform is an ever evolving entity. Things change, sometimes literally day to day. We take great care to ensure that the screenshots, commands and resources in the workshops are as up to date as possible, but sometimes something different will appear. All we ask that you bring these changes to our attention and we will work to rectify and issues which may arise and amend the workshop content accordingly
+
+### Clarity, errors and omissions
+
+In a similar manner, should you find any part of the workshop unclear, or could improve, please let us know. It is important to us that the content can be followed as easily as possible.
+
+# Getting set up
 
 ### 1. Create a new Microsoft Account
 For the purposes of the workshop, it is advisable to create a brand new Microsoft Account which you will use to log in to the Azure Portal. Having a new account ensures a brand new out-of-the-box experience which is dedicated to these labs.

@@ -8,11 +8,44 @@ Internet traffic destined for the web servers should always go through a load ba
 
 ### 4.1 - Creating the Application Gateway
 
-We give you the option to create the AppGW using a pre-configured template or CLI commands
+_This section covers the deployment of an Application Gateway in one of two ways:_
 
-#### Using ARM Templates
+- Deploy the Application Gateway via the Azure Portal using a pre-configured ARM Template
+- Creating an Application Gateway using the Azure CLI commands ([Click here](/lab-04-app-gateway#412---create-the-application-gateway-using-azure-cli)).
 
-We have included a json file to deploy the application gateway as an ARM template. The template, **app_gw-security-labs.json** is listed above in this repository. Click on **Raw** , copy the content of the file and paste it to a new file in Visual Studio Code. Save it as a json file with the same name
+#### 4.1.1 - Deploy using an ARM Template
+
+The workshop code repository contains the ARM Template file for deploying the Application Gateway. Open a new browser window/tab, and navigate to the following URL to review the file:
+
+https://github.com/neilhamshaw/azure-security-workshop/blob/master/templates/security-workshop-app-gw.json
+
+https://raw.githubusercontent.com/neilhamshaw/azure-security-workshop/master/templates/security-workshop-app-gw.json
+
+Next, follow these steps to kick off the deployment...
+
+1. In the Azure Portal, click on **Create a resource** from the side panel (it is typically at the very top).
+
+2. On the **New** panel, enter **Template deployment** in the **Search the Marketplace** field. The option **Template deployment (deploy using custom templates)** should pre-populate as you type. Select this option.
+
+<image>
+
+3. Click **Create** on the next screen to begin the creation process.
+
+4. Complete the **Resource group** drop-down by selecting the Resource Group used for the workshop. This should pre-populate (and disable) the **Location** field.
+
+<image>
+
+5. Click the **Edit Template** button (highlighted on the image above). This brings up the template editor. This screen gives several options for entering template information:
+
+    i. Building the template resource by resource, manually editing the text as required
+    
+    ii. Selecting and uploading a Quickstart Template
+    
+    iii. Uploading a JSON file from the computer
+
+    iv. Manually editing the template in the template window.
+
+6. 
 
 To deploy the template, on the Azure Portal go to **Create a resource** at the left panel, search for **Template Deployment**, click **Create**, and then click **Build your own template in the editor**
 
@@ -34,9 +67,11 @@ The creation of the Application Gateway will take a few minutes
 
 Also, you may see that the AppGateway doesn't have a public IP address after it says 'finished'. We use dynamic IP address for the AppGW and the assignment of the address will take a few minutes so bear in mind that!
 
-NOTE: Don't do the follwing CLI commands if you just created the AppGW using the template
+Please proceed to section [4.2 - Testing the Application Gateway](/lab-04-app-gateway#42---testing-the-application-gateway)
 
-#### Azure CLI
+#### 4.1.2 - Create the Application Gateway using Azure CLI
+
+**PLEASE NOTE**: Do not complete this section if the Application Gateway has been deployed using the ARM Template in the section above, although feel free to review the content.
 
 This command creates the Application Gateway (for the purposes of this lab) into the **appgateway** subnet of our VNet. Please review the Azure CLI documentation for [creating an application gateway](https://docs.microsoft.com/en-us/cli/azure/network/application-gateway?view=azure-cli-latest#az-network-application-gateway-create) to see the full list of possible parameters.
 
@@ -52,7 +87,7 @@ az network nic show --name web-vm1-nic1 --resource-group <resource-group-name> -
 
 **Please also note** that we did not specify Public IP Address resources for this application gateway. Not specifying an IP address will create a new Public IP address, however you can be more descriptive and create these first before creating the gateway.
 
-### 4.2 - Test the Application Gateway
+### 4.2 - Testing the Application Gateway
 
 Go to the AppGW resource you just created, and look for the Public IP address assigned under **Frontend public IP address**. Open a new browser tab and introduce the Public IP address, and confirm that you can reach to the Web VM IIS page through the AppGW.
 
