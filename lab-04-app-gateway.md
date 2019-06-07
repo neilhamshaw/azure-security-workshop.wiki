@@ -19,23 +19,21 @@ The workshop code repository contains the ARM Template file for deploying the Ap
 
 https://github.com/neilhamshaw/azure-security-workshop/blob/master/templates/security-workshop-app-gw.json
 
-https://raw.githubusercontent.com/neilhamshaw/azure-security-workshop/master/templates/security-workshop-app-gw.json
-
 Next, follow these steps to kick off the deployment...
 
 1. In the Azure Portal, click on **Create a resource** from the side panel (it is typically at the very top).
 
 2. On the **New** panel, enter **Template deployment** in the **Search the Marketplace** field. The option **Template deployment (deploy using custom templates)** should pre-populate as you type. Select this option.
 
-<image>
+    ![AppGWMarketplace](images/lab4/Lab4-marketplace.png)
 
 3. Click **Create** on the next screen to begin the creation process.
 
 4. Complete the **Resource group** drop-down by selecting the Resource Group used for the workshop. This should pre-populate (and disable) the **Location** field.
 
-<image>
+   ![TemplateBasics](images/lab4/Lab4-templatebasics.png)
 
-5. Click the **Edit Template** button (highlighted on the image above). This brings up the template editor. This screen gives several options for entering template information:
+5. Click the **Edit Template** button (highlighted on the image above). This switches the window to the template editor. The screen gives several options for entering template information:
 
     i. Building the template resource by resource, manually editing the text as required
     
@@ -43,27 +41,23 @@ Next, follow these steps to kick off the deployment...
     
     iii. Uploading a JSON file from the computer
 
-    iv. Manually editing the template in the template window.
+    iv. Manually editing the template in the template window
 
-6. 
+6. In a new browser window/tab, navigate to the 'raw text' view of the Application Gateway ARM Template by opening the following URL:
 
-To deploy the template, on the Azure Portal go to **Create a resource** at the left panel, search for **Template Deployment**, click **Create**, and then click **Build your own template in the editor**
+    https://raw.githubusercontent.com/neilhamshaw/azure-security-workshop/master/templates/security-workshop-app-gw.json
 
-![image of template](/images/template.PNG)
+7. Copy all text from the ARM Template raw view, paste it into the Template Editor in the Azure Portal and click **Save**.
 
-Click on **Load File** and use the json file you have just saved to your PC. Click on **Save**
+8. The **Custom Deployment** screen will now be populated with the Parameters (together with the default values) written into the template. Values such as the Virtual Network, Subnet Name and the IP address of the backend server (the Web VM running IIS) should all match the environment deployed at the beginning of the workshop.
 
-Fill in the **BASICS** part with the Resource Group name and location, also the **SETTINGS** area with the VNET name **ra-ntier-vnet** and **appgateway** subnet (The Application Gateway sits on its own subnet). 
+The Application Gateway will be deployed into it's own subnet, with the Web Application Firewall enabled in Detection mode.
 
-You will notice the template has already the IP address value of the Backend server (the Web VM with IIS)
+   ![TemplateBasics](images/lab4/Lab4-templatesettings.png)
 
-The template will deploy the AppGW with **WAF enabled on Detection mode**
+9. Tick the box to agree to the terms and conditions, and click on **Purchase**. This will start the deployment of the Application Gateway.
 
-Click on **Purchase**
-
-![image of purchase template](/images/purchase-template.PNG)
-
-The creation of the Application Gateway will take a few minutes
+The creation of the Application Gateway will take approximately x minutes
 
 Also, you may see that the AppGateway doesn't have a public IP address after it says 'finished'. We use dynamic IP address for the AppGW and the assignment of the address will take a few minutes so bear in mind that!
 

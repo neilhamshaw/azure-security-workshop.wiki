@@ -21,7 +21,7 @@ This section creates the security group and the relevant rules to protect the da
 1. Back in the Azure Portal Cloud Shell, enter the following CLI command to create a Network Security Group named **SQL-NSG** in the Resource Group created earlier. NSGs are considered a networking resource, so the **network** element of the Azure CLI is used:
 
     Parameters:
-
+    
     - **--name**: The name of the security group. In this case, **SQL-NSG**
     - **--resource-group**: Your Resource Group created during the initial setup
     - **--location**: The region to deploy the resource in. Enter **westeurope**
