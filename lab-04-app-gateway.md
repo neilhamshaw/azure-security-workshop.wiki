@@ -51,9 +51,9 @@ Next, follow these steps to kick off the deployment...
 
 8. The **Custom Deployment** screen will now be populated with the Parameters (together with the default values) written into the template. Values such as the Virtual Network, Subnet Name and the IP address of the backend server (the Web VM running IIS) should all match the environment deployed at the beginning of the workshop.
 
-The Application Gateway will be deployed into it's own subnet, with the Web Application Firewall enabled in Detection mode.
+    The Application Gateway will be deployed into it's own subnet, with the Web Application Firewall enabled in Detection mode.
 
-   ![TemplateSettings](images/lab4/Lab4-TemplateSettings.png)
+    ![TemplateSettings](images/lab4/Lab4-TemplateSettings.png)
 
 9. Tick the box to agree to the terms and conditions, and click on **Purchase**. This will start the deployment of the Application Gateway.
 
