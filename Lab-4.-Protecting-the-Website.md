@@ -59,7 +59,7 @@ The creation of the Application Gateway will take approximately 15-20 minutes.
 
 Also, you may see that the AppGateway doesn't have a public IP address after it says 'finished'. We use dynamic IP address for the AppGW and the assignment of the address will take a few minutes so bear in mind that!
 
-Please proceed to section [4.2 - Testing the Application Gateway](/lab-04-app-gateway#42---testing-the-application-gateway)
+Please proceed to section [4.2 - Testing the Application Gateway](Lab-4.-Protecting-the-Website#42---testing-the-application-gateway)
 
 #### 4.1.2 - Create the Application Gateway using Azure CLI
 
