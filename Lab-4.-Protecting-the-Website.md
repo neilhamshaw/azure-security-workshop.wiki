@@ -9,7 +9,7 @@ Internet traffic destined for the web servers should always go through a load ba
 _This section covers the deployment of an Application Gateway in one of two ways:_
 
 - Deploy the Application Gateway via the Azure Portal using a pre-configured ARM Template
-- Creating an Application Gateway using the Azure CLI commands ([Click here](/lab-04-app-gateway#412---create-the-application-gateway-using-azure-cli)).
+- Creating an Application Gateway using the Azure CLI commands ([Click here](/Lab-4.-Protecting-the-Website#412---create-the-application-gateway-using-azure-cli)).
 
 #### 4.1.1 - Deploy using an ARM Template
 
