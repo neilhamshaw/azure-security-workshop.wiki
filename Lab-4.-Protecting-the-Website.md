@@ -1,5 +1,3 @@
-# Lab 4 – Protecting the Web Application
-
 ## Introducing Application Gateway and Web Application Firewall (WAF)
 
 In this architecture, access to the web services running on the web VMs will be via an Application Gateway, which acts as a Layer7 HTTP reverse proxy and can load balance web traffic. The Application Gateway can be enabled with a WAF to protect our application against known vulnerabilities, such as those listed on the the [2017 OWASP Top 10 list](https://www.owasp.org/index.php/Top_10-2017_Top_10).
@@ -11,7 +9,7 @@ Internet traffic destined for the web servers should always go through a load ba
 _This section covers the deployment of an Application Gateway in one of two ways:_
 
 - Deploy the Application Gateway via the Azure Portal using a pre-configured ARM Template
-- Creating an Application Gateway using the Azure CLI commands ([Click here](/lab-04-app-gateway#412---create-the-application-gateway-using-azure-cli)).
+- Creating an Application Gateway using the Azure CLI commands [Click Here](Lab-4.-Protecting-the-Website#412---create-the-application-gateway-using-azure-cli)).
 
 #### 4.1.1 - Deploy using an ARM Template
 
@@ -70,7 +68,7 @@ The creation of the Application Gateway will take approximately 15-20 minutes. R
 
 **Please note**: Once created, the Application Gateway may not show a Public IP address immediately even if the deployment shows as finished. This id because the Gateway has been configured to use the Web Application Firewall, which requires a Dynamic IP address. Therefore the IP address will be allocated once the Application Gateway is fully configured.
 
-Please proceed to section [4.2 - Testing the Application Gateway](/lab-04-app-gateway#42---testing-the-application-gateway)
+Please proceed to section [4.2 - Testing the Application Gateway](Lab-4.-Protecting-the-Website#42---testing-the-application-gateway)
 
 #### 4.1.2 - Create the Application Gateway using Azure CLI
 
