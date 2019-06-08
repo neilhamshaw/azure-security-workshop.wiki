@@ -19,6 +19,15 @@ The workshop code repository contains the ARM Template file for deploying the Ap
 
 https://github.com/neilhamshaw/azure-security-workshop/blob/master/templates/security-workshop-app-gw.json
 
+The template is configured as follows:
+
+- Creates an Application Gateway inside a dedicated Virtual Network subnet with a Dynamic Public IP address
+- Configures the backend pool with a server count of 2 VMs
+- Includes the Web Server as one of the backend VMs
+- Enables the WAF in Detection mode
+
+These values are all set using template parameters.
+
 Next, follow these steps to kick off the deployment...
 
 1. In the Azure Portal, click on **Create a resource** from the side panel (it is typically at the very top).
@@ -57,31 +66,68 @@ Next, follow these steps to kick off the deployment...
 
 9. Tick the box to agree to the terms and conditions, and click on **Purchase**. This will start the deployment of the Application Gateway.
 
-The creation of the Application Gateway will take approximately 15-20 minutes.
+The creation of the Application Gateway will take approximately 15-20 minutes. Review the deployment with the Resource Group deployments section for updated information as it deploys. It will be listed as **Microsoft.Template**.
 
-Also, you may see that the AppGateway doesn't have a public IP address after it says 'finished'. We use dynamic IP address for the AppGW and the assignment of the address will take a few minutes so bear in mind that!
+**Please note**: Once created, the Application Gateway may not show a Public IP address immediately even if the deployment shows as finished. This id because the Gateway has been configured to use the Web Application Firewall, which requires a Dynamic IP address. Therefore the IP address will be allocated once the Application Gateway is fully configured.
 
 Please proceed to section [4.2 - Testing the Application Gateway](/lab-04-app-gateway#42---testing-the-application-gateway)
 
 #### 4.1.2 - Create the Application Gateway using Azure CLI
 
-**PLEASE NOTE**: Do not complete this section if the Application Gateway has been deployed using the ARM Template in the section above, although feel free to review the content.
+---
 
-This command creates the Application Gateway (for the purposes of this lab) into the **appgateway** subnet of our VNet. Please review the Azure CLI documentation for [creating an application gateway](https://docs.microsoft.com/en-us/cli/azure/network/application-gateway?view=azure-cli-latest#az-network-application-gateway-create) to see the full list of possible parameters.
+**IMPORTANT**: Do not complete this section if the Application Gateway has been deployed using the ARM Template in the section above, although feel free to review the content.
 
-```bash
-az network application-gateway create --name myAppGateway --location <location> --resource-group <resource-group-name> --capacity 2 --sku Standard_Medium --http-settings-cookie-based-affinity Disabled --vnet-name ra-ntier-vnet --subnet appgateway --servers <web-server-ip-address>
-```
+---
 
-**Please note:** the IP address of the web server required is the *internal* IP address of web server **web-vm1**. You can get the address under the **Networking** settings for the resource or by running the following CLI command:
+This section creates the Application Gateway (for the purposes of this lab) into the **AppGatewaySubnet** subnet of the Virtual Network using the Azure CLI.
 
-```bash
-az network nic show --name web-vm1-nic1 --resource-group <resource-group-name> --query "ipConfigurations[].privateIpAddress"
-```
+For further information, refer to the Azure CLI documentation located at:
+
+ [https://docs.microsoft.com/en-us/cli/azure/network/application-gateway?view=azure-cli-latest#az-network-application-gateway-create](https://docs.microsoft.com/en-us/cli/azure/network/application-gateway?view=azure-cli-latest#az-network-application-gateway-create)
+
+
+1. Prior to creating the Application Gateway, locate the *internal/private* IP address for the Web Server. This is shown on the **Overview** pane of the Web Server VM. Alternatively, run the following CLI command:
+
+    This IP Address will be needed as a parameter for the Application Gateway command.
+
+    ```bash
+    az network nic show --resource-group <resource-group-name> --name WebServer-01-NIC --query "ipConfigurations[].privateIpAddress"
+    ```
+
+2. Create the Application Gateway. From the command line, run the command below.
+
+    Parameters:
+
+    - **--resource-group**: The resource group used throughout the workshop
+    - **--name**: This is the name given to the Application Gateway itself
+    - **--location**: The region the Application Gatway will be created in. Enter **westeurope**
+    - **capacity**: How many VMs the App Gateway will serve (maximum)
+    - **sku**: Determines the size of Gateway to create
+    - **http-settings-cookie-based-affinity**: Set this to **Disabled** to switch off session affinity to back-end VMs
+    - **vnet-name**: Passes in the value for the Virtual Network the Gateway will reside in.
+    - **--subnet**: This property is the name of the subnet. The subnet was created during the initial build, and is called **AppGatewaySubnet**
+
+    Command:
+
+    ```bash
+    az network application-gateway create --resource-group <resource-group-name> --name Lab-AppGateway --location <location> --capacity 2 --sku Standard_Medium --http-settings-cookie-based-affinity Disabled --vnet-name production-vnet --subnet AppGatewaySubnet --servers <web-server-ip-address>
+    ```
 
 **Please also note** that we did not specify Public IP Address resources for this application gateway. Not specifying an IP address will create a new Public IP address, however you can be more descriptive and create these first before creating the gateway.
 
 ### 4.2 - Testing the Application Gateway
+
+In the Azure Portal, navigate to the new Application Gateway and review the properties. 
+
+Notice the following:
+
+- On the **Overview** pane, the **Resource Group**, **Location**, **Virtual network/subnet** and most importantly, the **Frontend public IP address**. Copy the IP address to the clipboard.
+
+    <image>
+
+- 
+
 
 Go to the AppGW resource you just created, and look for the Public IP address assigned under **Frontend public IP address**. Open a new browser tab and introduce the Public IP address, and confirm that you can reach to the Web VM IIS page through the AppGW.
 

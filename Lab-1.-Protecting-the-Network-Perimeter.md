@@ -26,6 +26,8 @@ This section creates the security group and the relevant rules to protect the da
     - **--resource-group**: Your Resource Group created during the initial setup
     - **--location**: The region to deploy the resource in. Enter **westeurope**
 
+    Command:
+
     ```
     az network nsg create --name SQL-NSG --resource-group <resource-group-name> --location <location>
     ```
@@ -55,6 +57,8 @@ This section creates the security group and the relevant rules to protect the da
     - **--name**: The name of the security group, **SQL-NSG**
     - **--query**: The CLI has a query function/parameter which filters the output of the command to a specific property. Adding **defaultSecurityRules[]** will show all of the default rules in the output.
     - **--output**: This parameter describes how to format the output. The default output is in **JSON** format but allowed values are: `json, jsonc, table, tsv, yaml or none`
+
+    Command:
 
     ```
     az network nsg show --resource-group <resource-group-name> --name SQL-NSG --query "defaultSecurityRules[]" --output table
