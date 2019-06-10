@@ -1,5 +1,3 @@
-# Lab 6 - Storage Security
-
 ## Encryption at Rest and applying disk encryption to a running VM
 
 Having looked at Azure Security Center we can see recommendations to apply disk encryption to our VMs. This can be done with the help of Azure Key Vault.
