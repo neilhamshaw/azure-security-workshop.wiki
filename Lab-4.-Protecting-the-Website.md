@@ -90,7 +90,10 @@ For further information, refer to the Azure CLI documentation located at:
     This IP Address will be needed as a parameter for the Application Gateway command.
 
     ```bash
-    az network nic show --resource-group <resource-group-name> --name WebServer-01-NIC --query "ipConfigurations[].privateIpAddress"
+    az network nic show \
+        --resource-group <resource-group-name> \
+        --name WebServer-01-NIC \
+        --query "ipConfigurations[].privateIpAddress"
     ```
 
 2. Create the Application Gateway. From the command line, run the command below.
@@ -100,10 +103,10 @@ For further information, refer to the Azure CLI documentation located at:
     - **--resource-group**: The resource group used throughout the workshop
     - **--name**: This is the name given to the Application Gateway itself
     - **--location**: The region the Application Gatway will be created in. Enter **westeurope**
-    - **capacity**: How many VMs the App Gateway will serve (maximum)
-    - **sku**: Determines the size of Gateway to create
-    - **http-settings-cookie-based-affinity**: Set this to **Disabled** to switch off session affinity to back-end VMs
-    - **vnet-name**: Passes in the value for the Virtual Network the Gateway will reside in.
+    - **--capacity**: How many VMs the App Gateway will serve (maximum)
+    - **--sku**: Determines the size of Gateway to create
+    - **--http-settings-cookie-based-affinity**: Set this to **Disabled** to switch off session affinity to back-end VMs
+    - **--vnet-name**: Passes in the value for the Virtual Network the Gateway will reside in
     - **--subnet**: This property is the name of the subnet. The subnet was created during the initial build, and is called **AppGatewaySubnet**
 
     Command:
