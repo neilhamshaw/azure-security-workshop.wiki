@@ -10,7 +10,7 @@ For Azure Disk encryption to work, the Key Vault and the VMs must be co-located 
 
 Create a new Key Vault from the portal following the steps in the image below, or create a Key Vault using this CLI command:
 
-```bash
+```cli
 az keyvault create --name <your-keyvault-name> --resource-group <resource-group-name> --sku standard
 ```
 
