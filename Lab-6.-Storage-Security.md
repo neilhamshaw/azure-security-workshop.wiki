@@ -1,6 +1,8 @@
 ## Encryption at Rest and applying disk encryption to a running VM
 
-In the previous section, one of the Azure Security Center recommendations is to apply disk encryption to our VMs. Whilst the disk image files are encrypted within the Azure Storage Account using Storage Service Encryption as standard, there may be an additional requirement to encrypt the contents of the disk. This is possible using **Azure Disk Encryption** the help of **Azure Key Vault**.
+In the previous section, one of the Azure Security Center recommendations is to apply disk encryption to the deployed Virtual Machines. Although the disk image files are encrypted within the Azure Storage Account using Storage Service Encryption as standard, there may be an additional requirement to encrypt the contents of the disk. This is possible using **Azure Disk Encryption** with the help of **Azure Key Vault**.
+
+Azure Key Vault is a service which provides a centralised method of securely storing and managing encryption keys, secrets (passwords, tokens, API keys etc) and SSL Certificates. These keys are protected by built-in Azure security controls whilst the system can log access and usage. Further security can be applied by restricting access to the Key Vault to known networks only. 
 
 Full details about Azure Key Vault can be found here: [https://azure.microsoft.com/en-us/services/key-vault/](https://azure.microsoft.com/en-us/services/key-vault/)
 
@@ -18,7 +20,7 @@ Whichever option is chosen, the following is important when creating a Key Vault
 
 #### 6.1.1 - Create Key Vault using the Azure Portal
 
-Create a new Key Vault from the portal following the steps below
+Create a new Key Vault from the portal following the steps below:
 
 1. In the Azure Portal, click on Create a resource from the side panel (it is typically at the very top).
 
@@ -36,7 +38,6 @@ Deployment of a Key Vault should take less than a minute.
 
 Proceed to step 6.2
 
-
 #### 6.1.2 - Create a Key Vault using the Azure CLI
 
 In the Azure Cloud Shell, ensure the shell is set to **Bash** and use the following command to create the Key Vault:
@@ -47,121 +48,132 @@ Parameters:
 - **--name**: This is the name given to the new Key Vault. Ensure the naming standards shown above are followed
 - **--sku**: Determines the pricing model used for the Key Vault. Use **standard**
 - **--location**: The region the Application Gatway will be created in. Enter **westeurope**
-    
 
 Command:
 
-```Bash
+```bash
 az keyvault create --resource-group <resource-group-name> --name <new-keyvault-name> --sku standard --location westeurope
 ```
 
-### 6.2 - Prerequisites to go before running encryption
+### 6.2 - Disk Encryption Prerequisites
 
-You can enable encryption by using a template, PowerShell cmdlets, or CLI commands. The following sections explain in detail how to enable Azure Disk Encryption.
+Disk encryption is enabled by using a template, PowerShell cmdlets, or CLI commands. This section explains in detail how to enable Azure Disk Encryption, and some of the steps required to prepare the Azure environment for this task.
 
-*Important: It is mandatory to snapshot and/or backup a managed disk based VM instance outside of, and prior to enabling Azure Disk Encryption. A snapshot of the managed disk can be taken from the portal, or Azure Backup can be used. Backups ensure that a recovery option is possible in the case of any unexpected failure during encryption.*
+For a full description of the prerequisites for Azure Disk Encryption, including supported operating systems, please visit the Microsoft documentstion:
 
-There are some prerequistes to check before enabling disk encryption. They can be found here:
 https://docs.microsoft.com/en-us/azure/security/azure-security-disk-encryption-prerequisites
 
 
-We have summarized them for you here. 
+#### 6.2.1 - Set Key Vault advanced access policies
 
+The Azure platform needs access to the encryption keys or secrets in the Key Vault to make them available to the Virtual Machine for booting and decrypting the volumes. Enable disk encryption on the Key Vault otherwise the encryption will fail.
 
-**On Powershell**
+**Using the Azure CLI**
 
-1. Make sure you have PowerShell version 6 installed on your local machine.
-2. Verify the installed versions of the AzureRM module. The AzureRM module version needs to be 6.0.0 or higher.
-
-    ```PowerShell
-    Get-Module AzureRM -ListAvailable | Select-Object -Property Name,Version,Path
-    ```
-
-3. If needed, update the Azure PowerShell module. Using the latest AzureRM module version is recommended (This will require administrative rights to the PowerShell session).
-
-    ```PowerShell
-    Update-Module -Name AzureRM
-    ```
-4. Install the Azure Active Directory PowerShell module
-
-    ```
-    Install-Module AzureAD
-    ```
-
-5. Verify the installed versions of the module
-
-    ```
-    Get-Module AzureAD -ListAvailable | Select-Object -Property Name,Version,Path
-    ```
-6. Set up an Azure AD app and service principal
-    
-    We need an Azure Active Directory (AAD) application that will be used to write secrets to KeyVault as an authentiation step. Also,  we need a secret of the AAD application that was created on the earlier step. Recommendation is to run through the powershell script that handles this
-    
-As a reference, I will use the following names for the AAD App name and client secret. Running through the script, this App will be registered with AAD and will be authorized to use KeyVault. This client secret will be written in KeyVault
-
-```text
-aadAppName: keyvault-dasanc-app
-aadClientSecret: dasancsec
-```
-   
-**On Az CLI:**
-   
-```
-az ad sp create-for-rbac --name "ServicePrincipalName" --password "My-AAD-client-secret" --skip-assignment
-```
-    
-Note: The appId returned is the Azure AD ClientID used in other commands. It's also the SPN you'll use for az keyvault set-policy. The password is the client secret that you should use later to enable Azure Disk Encryption. Safeguard the Azure AD client secret appropriately
-    
-7. Set the key vault access policy for the Azure AD app with Azure CLI
-
-    ```
-    az keyvault set-policy --name "MySecureVault" --spn "<spn created with CLI/the Azure AD ClientID>" --key-permissions wrapKey -- secret-permissions set
-    ```
-    
-8. Set key vault advanced access policies
-
-The Azure platform needs access to the encryption keys or secrets in your key vault to make them available to the VM for booting and decrypting the volumes. Enable disk encryption on the key vault or deployments will fail.
-
-You can also set key vault advanced access policies through the Azure portal
-Select your keyvault, go to Access Policies, and Click to show advanced access policies.
-Select the box labeled Enable access to Azure Disk Encryption for volume encryption.
-Select Enable access to Azure Virtual Machines for deployment and/or Enable Access to Azure Resource Manager for template deployment, if needed.
-Click Save.
-
-![image of key vault advanced](/images/keyvault-advancedset.PNG)
-
-### 6.3 Enable encryption on existing or running VMs with Azure CLI
-
-You have 3 options to enable VM encryption: Azure CLI, PowerShell commands or a script
-
-### 6.3.1 Azure CLI
+The **az keyvault update** command is used together with the **enabled-for-disk-encryption** parameter
 
 ```bash
-az vm encryption enable -g Sec-Foundation-MTC --name "sql-vm1" --disk-encryption-keyvault "KeyVault-MTC-Sec" --aad-client-id "David Sanchez" --aad-client-secret "<your-secret>"--volume-type ALL
+az keyvault update --name <key-vault-name> --resource-group <resource-group-name> --enabled-for-disk-encryption "true"
 ```
 
+When the command runs, scroll back through the properties of the Key Vault and check for the ```enabledForDiskEncryption``` property, which should be set to **true**.
 
-### 6.3.2 Powershell
+**Setting the properties via the Azure Portal**
 
-```PowerShell
-$rgName = 'MySecureRg';
- $vmName = 'MySecureVM';
- $KeyVaultName = 'MySecureVault';
- $KeyVault = Get-AzureRmKeyVault -VaultName $KeyVaultName -ResourceGroupName $rgname;
- $diskEncryptionKeyVaultUrl = $KeyVault.VaultUri;
- $KeyVaultResourceId = $KeyVault.ResourceId;
+To view or set the advanced access policies in the Azure Portal:
 
- Set-AzureRmVMDiskEncryptionExtension -ResourceGroupName $rgname -VMName $vmName -DiskEncryptionKeyVaultUrl $diskEncryptionKeyVaultUrl -DiskEncryptionKeyVaultId $KeyVaultResourceId;
+1. Navigate to your Key Vault resource, and under **Settings**, click on **Access Policies**.
+
+2. On the Access Policies pane, click the link labelled **Click to show advanced access policies**.
+
+<image>
+
+3. Tick the box labeled **Enable access to Azure Disk Encryption for volume encryption**, then click **Save**.
+
+<image>
+
+### 6.3 - Encrypt the Web Server
+
+Before encrypting the disk, verify the encryption state of the WebServer-01 disk in the Azure Portal by calling up the properties of the Virtual Machine, and under **Settings**, click **Disks**. The operating system disk encryption should be listed as **Not enabled**.
+
+<image>
+
+Alternatively, running the **az vm encryption** CLI command against the Web Server will bring back the same result: ```Azure Disk Encryption is not enabled```
+
+Enter the command as follows:
+
+```
+az vm encryption show --name WebServer-01 --resource-group azure-security-workshop
 ```
 
-*Note: you can also run disk encryption with key encryption key (out of scope of this lab)*
+**IMPORTANT**: Ensure that the Web Server is running. The Virtual Machine _must_ be running when applying disk encryption.
 
-**Finally, verify the disks are encrypted**
-```
-az vm encryption show --name "MySecureVM" --resource-group "MySecureRg"
-```
+1. Run the encryption command as follows, replacing the ```--resource-group``` and ```--disk-encryption-keyvault``` parameters with the Resource Group and the Key Vault name respectively...
 
-![image od disk-enc](/images/disk-enc.PNG)
+    ```
+    az vm encryption enable --resource-group <resource-group-name> --name "WebServer-01" --disk-encryption-keyvault <key-vault-name> --volume-type OS
+    ```
+
+2. Once the disk has been encrypted, the command prompt will reappear. Without needing to go and check the disk resource in the Azure Portal, the disk encryption status, together with other useful information, can be obtained from the command line.
+
+    Run the following command...
+
+    ```
+    az vm encryption show --name WebServer-01 --resource-group <resource-group-name>
+    ```
+
+    The command returns the information about the server disk encryption:
+
+    <replace>
+
+    ```JSON
+    {
+        "disks": [
+            {
+                "encryptionSettings": [
+                    {
+                        "diskEncryptionKey": {
+                            "secretUrl": "https://lab-production-keyvault.vault.azure.net/secrets/391A81D8-8100-4B23-8C30-3A6647A50FCC/3733aa08dfa3412ea3d9864344a9b628",
+                            "sourceVault": {
+                                "id": "/subscriptions/a7732e63-30c3-4f95-b753-29a1d38bbc8c/resourceGroups/azure-security-workshop/providers/Microsoft.KeyVault/vaults/Lab-Production-KeyVault"
+                            }
+                        },
+                        "enabled": true,
+                        "keyEncryptionKey": null
+                    }
+                ],
+                "name": "JumpBox-OSDisk",
+                "statuses": [
+                    {
+                        "code": "EncryptionState/encrypted",
+                        "displayStatus": "Encryption is enabled on disk",
+                        "level": "Info",
+                        "message": null,
+                        "time": null
+                    }
+                ]
+            }
+        ],
+        "status": [
+            {
+                "code": "ProvisioningState/succeeded",
+                "displayStatus": "Provisioning succeeded",
+                "level": "Info",
+                "message": "",
+                "time": null
+            }
+        ],
+        "substatus": null
+    }
+    ```
+
+    Interesting points to note in this output text are the following values:
+
+    - **encryptionSettings** shows the new encryption key used to encrypt this disk. Notice that the URL points to a value in the Key Vault previously created. This is where the new key has been stored.
+
+    - **statuses** shows the **displayStatus** as ```Encryption has been enabled on disk```
+
+
 
 
 ### 6.3.3 Use the script
@@ -187,8 +199,3 @@ Get-AzureRmVmDiskEncryptionStatus -ResourceGroupName <resource-group-name> -VMNa
 **Go back to Azure Security Center**
 
 Finally, if we get back to Azure Security Center, on the recommendations panel we will no longer see the recommendation on the SQL VM to apply disk encryption (it will need some time to refresh the new status)
-
-
-<< [Back to home page](/README.md)
-
-<< [Previous Lab](lab-05-security-centre.md) . . . . . [Next Lab](lab-07-site-to-site-vpn.md) >>
