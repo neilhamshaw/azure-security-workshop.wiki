@@ -132,11 +132,11 @@ The ouput of this command will show details of your Azure account and active Sub
 [
     {
     "cloudName": "AzureCloud",
-    "id": "a9283e63-30c3-4f95-u253-29a1d38bbc1c",
+    "id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
     "isDefault": true,
     "name": "Your Azure Subscription",
     "state": "Enabled",
-    "tenantId": "99389de2-36bb-4f5c-512c-d5edda836d1",
+    "tenantId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxx",
     "user": {
         "cloudShellID": true,
         "name": "myself@mycompany.org",
@@ -148,7 +148,7 @@ The ouput of this command will show details of your Azure account and active Sub
 
 ---
 
-**WORKSHOP TIP:** Copy and paste the **id** property value from the output above into a new Notepad / text editor window. This is the Subscription ID for the account you are using, which will be used in some of the commands during the workshop labs.
+**WORKSHOP TIP:** Copy and paste the **id** property value from the output of your command into a new Notepad / text editor window. This is the Subscription ID for the account you are using, which will be used in some of the commands during the workshop labs.
 
 ---
 
@@ -180,7 +180,7 @@ The output from the command will appear similar to this...
 
 ```
 {
-  "id": "/subscriptions/a9283e63-30c3-4f95-u253-29a1d38bbc1c/resourceGroups/my-resource-group",
+  "id": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxx/resourceGroups/my-resource-group",
   "location": "westeurope",
   "managedBy": null,
   "name": "my-resource-group",

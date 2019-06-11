@@ -135,14 +135,14 @@ az vm encryption show --name WebServer-01 --resource-group azure-security-worksh
                         "diskEncryptionKey": {
                             "secretUrl": "https://lab-production-keyvault.vault.azure.net/secrets/391A81D8-8100-4B23-8C30-3A6647A50FCC/3733aa08dfa3412ea3d9864344a9b628",
                             "sourceVault": {
-                                "id": "/subscriptions/a7732e63-30c3-4f95-b753-29a1d38bbc8c/resourceGroups/azure-security-workshop/providers/Microsoft.KeyVault/vaults/Lab-Production-KeyVault"
+                                "id": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxx/resourceGroups/azure-security-workshop/providers/Microsoft.KeyVault/vaults/Lab-Production-KeyVault"
                             }
                         },
                         "enabled": true,
                         "keyEncryptionKey": null
                     }
                 ],
-                "name": "JumpBox-OSDisk",
+                "name": "WebServer-01-OSDisk",
                 "statuses": [
                     {
                         "code": "EncryptionState/encrypted",
