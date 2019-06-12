@@ -11,6 +11,6 @@
 - [Lab 4 - Application Gateway](Lab-4.-Protecting-the-Website)
 - [Lab 5 - Azure Security Centre](lab-05-security-centre)
 - [Lab 6 - Storage Security](Lab-6.-Storage-Security)
-- [Lab 7 - Site-to-Site VPN](lab-07-site-to-site-vpn)
-- [Lab 8 - Azure Active Directory](lab-08-azure-ad)
+- [Lab 7 - Azure Active Directory](Lab-7.-Azure-Active-Directory)
 - [Lab 9 - DDoS](lab-09-ddos)
+- [Lab X - Site-to-Site VPN](lab-0x-site-to-site-vpn)
