@@ -1,6 +1,11 @@
-On the next tasks we will test **Azure Identity Protection, Risk Policies, MFA and Role Base Access Control**
+This section on Azure Active Directory looks at just a few of the use cases for the service, including:
 
-Also, we will use the **Microsoft Graph API** to look for potential risky users who have signed-in into Azure
+- Azure Identity Protection
+- Risk Policies
+- Multi-Factor Authentication
+- Role Base Access Control
+
+In addition there is a section describing how to use the **Microsoft Graph API** to look for potentially risky users who have signed-in into Azure.
 
 But first, we need to create a few new users in our Azure AD to have multiple identities
 
