@@ -173,29 +173,6 @@ az vm encryption show --name WebServer-01 --resource-group azure-security-worksh
 
     - **statuses** shows the **displayStatus** as ```Encryption has been enabled on disk```
 
+### 6.4 - Check Azure Security Centre
 
-
-
-### 6.3.3 Use the script
-
-You can also use the script, that runs all the previous commands for you
-Use the AzureDiskEncryptionPreRequisiteSetup.ps1 on this repository, and run it on Powershell
-
-The script will require the Resource Group name, KeyVault name, Location, Subscription ID, and AAD App name and client secret
-We recommend using PowerShell ISE 
-
-Full instructions are here: https://docs.microsoft.com/en-us/azure/security/quick-encrypt-vm-powershell
-
-This should be the final result of the script
-
-![sql vm encrypted](/images/sql-vm-encrypted.PNG)
-
-Verify the disks are encrypted: To check on the encryption status of a IaaS VM, use the Get-AzureRmVmDiskEncryptionStatus cmdlet
-
-```
-Get-AzureRmVmDiskEncryptionStatus -ResourceGroupName <resource-group-name> -VMName <vm-name>
-
-```
-**Go back to Azure Security Center**
-
-Finally, if we get back to Azure Security Center, on the recommendations panel we will no longer see the recommendation on the SQL VM to apply disk encryption (it will need some time to refresh the new status)
+In the Azure Portal, revisit the recommendations given by Azure Security Center. Once it has updated (this may need a little time), the recommendations panel we will no longer provide the recommendation on the Web Server Virtual Machine to apply disk encryption.
