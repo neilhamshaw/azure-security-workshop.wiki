@@ -44,6 +44,21 @@ If a Resource Group had been created called **workshop-resource-group**, the _ac
 az group show --resource-group workshop-resource-group
 ```
 
+Longer commands may appear with line breaks in them. This is mainly cosmetic and enables these pages to show a command in it's entirity. Consider the following example which displays information about a virtual network adapter:
+
+```bash
+az network nic show --resource-group <resource-group-name> --name WebServer-01-NIC --query "ipConfigurations[].privateIpAddress"
+```
+
+A standard Github page will display the command above on a single line with the capability to scroll to the right. However if the command has a natural break point, it may be typed in with details missed. to mitigate this, some commands will appear twice with the second section including line breaks. This way the whole command can be viewed more comfortably:
+
+```bash
+az network nic show \
+--resource-group <resource-group-name> \
+--name WebServer-01-NIC \
+--query "ipConfigurations[].privateIpAddress"
+```
+
 ## Our one ask of you...
 
 ### Platform changes
@@ -207,8 +222,11 @@ Parameters:
 - **--template-uri**: This is the location for the ARM Template used to build the lab environment
 - **--parameters**: Paremeters can be passed into a template if required in several ways. This example uses the command line method. The value is written as JSON and in this case, passes in a parameter for the region these resources will be deployed in to.
 
-```
-az group deployment create --resource-group <resource-group-name> --name Lab-Deployment --template-uri https://raw.githubusercontent.com/neilhamshaw/azure-security-workshop/master/templates/security-workshop-template.json  --parameters '{"location": { "value": "westeurope" } }'
+```bash
+az group deployment create --resource-group <resource-group-name> \
+--name Lab-Deployment \
+--template-uri https://raw.githubusercontent.com/neilhamshaw/azure-security-workshop/master/templates/security-workshop-template.json \
+--parameters '{"location": { "value": "westeurope" } }'
 ```
 
 ---
