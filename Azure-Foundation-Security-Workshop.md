@@ -134,12 +134,12 @@ The ouput of this command will show details of your Azure account and active Sub
     "cloudName": "AzureCloud",
     "id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
     "isDefault": true,
-    "name": "Your Azure Subscription",
+    "name": "Azure Pass - Sponsorship",
     "state": "Enabled",
     "tenantId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxx",
     "user": {
         "cloudShellID": true,
-        "name": "myself@mycompany.org",
+        "name": "labuser01@mycompany.org",
         "type": "user"
     }
     }
