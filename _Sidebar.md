@@ -1,7 +1,7 @@
 # [Table of Contents](https://github.com/neilhamshaw/azure-security-workshop/wiki)
 
 ### Getting Started
-- [Account Creation](Account-Creation)
+- [Before You Begin](Azure-Foundation-Security-Workshop#before-you-begin)
 - [Conventions Used](Azure-Foundation-Security-Workshop#conventions-and-formatting)
 - [Getting Set Up](Azure-Foundation-Security-Workshop#getting-set-up)
 ### Lab Index
