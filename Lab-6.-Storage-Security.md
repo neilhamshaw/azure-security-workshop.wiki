@@ -103,7 +103,7 @@ Alternatively, running the **az vm encryption** CLI command against the Web Serv
 Enter the command as follows:
 
 ```
-az vm encryption show --name WebServer-01 --resource-group azure-security-workshop
+az vm encryption show --name WebServer-01 --resource-group <resource-group-name>
 ```
 
 **IMPORTANT**: Ensure that the Web Server is running. The Virtual Machine _must_ be running when applying disk encryption.
@@ -114,7 +114,7 @@ az vm encryption show --name WebServer-01 --resource-group azure-security-worksh
     az vm encryption enable --resource-group <resource-group-name> --name "WebServer-01" --disk-encryption-keyvault <key-vault-name> --volume-type OS
     ```
 
-2. Once the disk has been encrypted, the command prompt will reappear. Without needing to go and check the disk resource in the Azure Portal, the disk encryption status, together with other useful information, can be obtained from the command line.
+2. Once the disk has been encrypted, the command prompt will reappear. Without needing to go and check the disk resource in the Azure Portal, the disk encryption status (together with other useful information) can be obtained from the command line.
 
     Run the following command...
 
