@@ -168,15 +168,17 @@ The ouput of this command will show details of your Azure account and active Sub
 ---
 
 ### 5. Deploy the base architecture (time to complete: 10 to 15 min)
-The resources to build the architecture shown above can be deployed via a script, known as a template. Azure Resource Manager (ARM) Templates are JSON formatted files which describe Azure Infrastructure as code, allowing for consistent and repeatable deployments.
+The resources to build the architecture shown above can be deployed via a script, known as an Azure Resource Manager (ARM) Template. These are JSON (JavaScript Object Notation) formatted files which describe Azure infrastructure as configuration code, allowing for consistent and repeatable deployments.
 
 Please refer to [https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-group-overview#template-deployment](https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-group-overview#template-deployment) for more further reading.
 
-#### 5.1 Create the Resource Group
+#### 5.1 Create a Resource Group
 
 **VERY IMPORTANT: Use location 'WestEurope' to deploy your infrastructure for all labs. This will better guarantee that you will not have issues with the Azure Pass credits and availability of Virtual Machine types.**
 
-Run the following command to create a Resource Group, providing your own Resource Group name for the **--name** parameter. This Resource Group will be used throughout the workshop and is a container inside which all Azure resources will be created. When considering a name for the Resource Group, make it something useful such as **workshop-resources**, **my-resource-group** or similar. 
+Run the following command to create a Resource Group, providing your own Resource Group name for the **--name** parameter. This Resource Group will be used throughout the workshop and is a container inside which all Azure resources will be created, and against which the ARM Template will be deployed.
+
+When considering a name for the Resource Group, make it something useful such as **workshop-resources**, **my-resource-group** or similar. 
 
 ---
 
@@ -209,7 +211,7 @@ The output from the command will appear similar to this...
 
 #### 5.2 Deploy the template into the Resource Group
 
-The template for the initial deployment is the [security-workshop-template.json](https://github.com/neilhamshaw/azure-security-workshop/blob/master/templates/security-workshop-template.json) file, and can be deployed by running the command below. This initiates a Resource Group deployment in the **West Europe** Azure region.
+The template for the initial deployment is the [security-workshop-template.json](https://github.com/neilhamshaw/azure-security-workshop/blob/master/templates/security-workshop-template.json) file located in the file resources of the workshop repository (in Github, click the **Code** tab near the top of the window and the templates are stored in the **templates** folder) and can be deployed by running the command below thanks to the ability to use remote files accessible via the **--template-uri** parameter. The command initiates a Resource Group deployment in the specified Azure region.
 
 **Please note:** the link to the file on the repository (as the value for the **template-uri** parameter) links to the 'raw' version of the template, which is a pure text version of the file without any GitHub formatting.
 
@@ -220,13 +222,22 @@ Parameters:
 - **--resource-group**: the name of the Resource Group created above
 - **--name**: The name for this deployment. The example shown below is set to **Lab-Deployment**
 - **--template-uri**: This is the location for the ARM Template used to build the lab environment
-- **--parameters**: Paremeters can be passed into a template if required in several ways. This example uses the command line method. The value is written as JSON and in this case, passes in a parameter for the region these resources will be deployed in to.
+- **--no-wait**: Returns control back to the command line immediately instead of waiting for the deployment process to finish.
+- **--parameters**: Template parameters can be passed into an ARM Template to provide dynamic values, removing the need to hard-code values and allow templates to be used in several scenarios (for example Dev/Test/Production). They can be provided in several ways. This example uses the command line method and the . The value is written as JSON and in this case, passes the following values to the template for deployment:
+    - **location**: Parameter for the region these resources will be deployed in to (**westeurope**)
+    - **webEnvironment**: A value used by the web application to determine internal environment settings.
+    - **apiPortNumber**: Sets the TCP/IP port number for the API Service on the API server. The web application will send API requests to this port.
 
 ```bash
 az group deployment create --resource-group <resource-group-name> \
 --name Lab-Deployment \
---template-uri https://raw.githubusercontent.com/neilhamshaw/azure-security-workshop/master/templates/security-workshop-template.json \
---parameters '{"location": { "value": "westeurope" } }'
+--template-uri https://raw.githubusercontent.com/neilhamshaw/azure-security-workshop/master/templates/security-workshop-template.json \ --parameters '{ "location": { "value": "westeurope" }, "webEnvironment": { "value": "Production.A" }, "apiPortNumber":{ "value": 49230 } }' \
+--no-wait
+```
+
+Single line example...
+```bash
+az group deployment create --resource-group <resource-group-name> --name Lab-Deployment --template-uri https://raw.githubusercontent.com/neilhamshaw/azure-security-workshop/master/templates/security-workshop-template.json  --parameters '{ "location": { "value": "westeurope" }, "webEnvironment": { "value": "Production.A" }, "apiPortNumber":{ "value": 49230 } }' --no-wait
 ```
 
 ---
