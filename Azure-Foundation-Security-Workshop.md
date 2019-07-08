@@ -211,7 +211,7 @@ The output from the command will appear similar to this...
 
 #### 5.2 Deploy the template into the Resource Group
 
-The template for the initial deployment is the [security-workshop-template.json](https://github.com/neilhamshaw/azure-security-workshop/blob/master/templates/security-workshop-template.json) file located in the file resources of the workshop repository (in Github, click the **Code** tab near the top of the window and the templates are stored in the **templates** folder) and can be deployed by running the command below thanks to the ability to use remote files accessible via the **--template-uri** parameter. The command initiates a Resource Group deployment in the specified Azure region.
+The template for the initial deployment is the [security-workshop-template.json](https://github.com/neilhamshaw/azure-security-workshop/blob/master/templates/security-workshop-template.json) file located in the file resources of the workshop repository (in Github, click the **Code** tab near the top of the window and the templates are stored in the **templates** folder). Using the command line interface, the template can be deployed directly from the repository thanks to the ability to use remote files via the **--template-uri** parameter. The command initiates a Resource Group deployment in the specified Azure region.
 
 **Please note:** the link to the file on the repository (as the value for the **template-uri** parameter) links to the 'raw' version of the template, which is a pure text version of the file without any GitHub formatting.
 
@@ -223,15 +223,22 @@ Parameters:
 - **--name**: The name for this deployment. The example shown below is set to **Lab-Deployment**
 - **--template-uri**: This is the location for the ARM Template used to build the lab environment
 - **--no-wait**: Returns control back to the command line immediately instead of waiting for the deployment process to finish.
-- **--parameters**: Template parameters can be passed into an ARM Template to provide dynamic values, removing the need to hard-code values and allow templates to be used in several scenarios (for example Dev/Test/Production). They can be provided in several ways. This example uses the command line method and the . The value is written as JSON and in this case, passes the following values to the template for deployment:
+- **--parameters**: Template parameters (not to be confused with command line parameters) can be passed into an ARM Template to provide dynamic values, removing the need to hard-code settings and allow templates to be used in several scenarios (for example Dev/Test/Production may all have different settings). These parameters can be provided in several ways:
+
+    - If deploying a template using the Azure Portal, parameters for that template will appear as fields on a form for completion on screen.
+    - **Parameter files** can be pre-configured and passed to the calling command line. These files must be in JSON format.
+    - Parameters can be passed in-line to the calling command using the **--parameters** option. The value passed must be text configured in JSON format.
+
+ This example uses the command line method with the following values set for the deployment:
     - **location**: Parameter for the region these resources will be deployed in to (**westeurope**)
-    - **webEnvironment**: A value used by the web application to determine internal environment settings.
-    - **apiPortNumber**: Sets the TCP/IP port number for the API Service on the API server. The web application will send API requests to this port.
+    - **webEnvironment**: A value used by the web application to determine internal environment settings
+    - **apiPortNumber**: Sets the TCP/IP port number for the API Service on the API server. The web application will send API requests to this port
 
 ```bash
 az group deployment create --resource-group <resource-group-name> \
 --name Lab-Deployment \
---template-uri https://raw.githubusercontent.com/neilhamshaw/azure-security-workshop/master/templates/security-workshop-template.json \ --parameters '{ "location": { "value": "westeurope" }, "webEnvironment": { "value": "Production.A" }, "apiPortNumber":{ "value": 49230 } }' \
+--template-uri https://raw.githubusercontent.com/neilhamshaw/azure-security-workshop/master/templates/security-workshop-template.json \
+--parameters '{ "location": { "value": "westeurope" }, "webEnvironment": { "value": "Production.A" }, "apiPortNumber":{ "value": 49230 } }' \
 --no-wait
 ```
 
