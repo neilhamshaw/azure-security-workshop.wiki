@@ -187,6 +187,8 @@ Parameters:
 - **--location**: westeurope
 - **--name**: your own Resource Group name
 
+Command:
+
 ```
 az group create --location <location> --name <resource-group-name>
 ```
@@ -233,6 +235,8 @@ Parameters:
     - **location**: Parameter for the region these resources will be deployed in to (**westeurope**)
     - **webEnvironment**: A value used by the web application to determine internal environment settings
     - **apiPortNumber**: Sets the TCP/IP port number for the API Service on the API server. The web application will send API requests to this port
+
+Multi-line command...
 
 ```bash
 az group deployment create --resource-group <resource-group-name> \
