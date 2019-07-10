@@ -255,7 +255,7 @@ The alternative method method of attaching the network security group to the vir
 
 4. A list of available network security groups will be shown. Select **SQLServer-NSG**.
 
-    [[/images/Lab1-AssociateNSGs.PNG|alt="NSGs Available"]]
+    [[/images/lab1/Lab1-AssociateNSGs.PNG|alt="NSGs Available"]]
 
 5. Click **Save**. This will save the association of the NSG to the network interface.
 
