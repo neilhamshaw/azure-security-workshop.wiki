@@ -241,7 +241,7 @@ The first method of attaching the network security group to the virtual NIC of a
 
 The alternative method method of attaching the network security group to the virtual NIC of a server is by making the association from the network interface itself. Follow these steps...
 
-**Please note**: If the security group and network interface have been associated in step 1.4.1 (above), move on to [section 1.5](#1.5---overview-and-final-steps).
+**Please note**: If the security group and network interface have been associated in step 1.4.1 (above), move on to [section 1.5](#15---overview-and-final-steps).
 
 1. In the Azure Portal, locate the SQLServer-NIC resource.
 
@@ -270,6 +270,8 @@ az network nic update --resource-group <resource-group-name> \
 --name SQLServer-NIC \
 --network-security-group SQLServer-NSG
 ```
+
+Once complete, the assocoation between the network interface and the network security group will be visible from either resource by selecting **Network security group** from the **SQLServer-NIC** overview page, or **Network interfaces** from the **SQLServer-NSG** overview page.
 
 ### 1.5 - Overview and final steps
 
