@@ -131,7 +131,7 @@ Initiating the Cloud Shell will create the following resources:
 
 When successfull a command prompt will appear within the bottom half of the Azure window:
 
-[[/images/homepage/introCloudShellCreated.png|alt="Cloud Shell Created"]]
+[[/images/homepage/intro    CloudShellCreated.png|alt="Cloud Shell Created"]]
 
 #### 4.2 Testing the new shell
 

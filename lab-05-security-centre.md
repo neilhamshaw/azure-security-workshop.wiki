@@ -27,7 +27,7 @@ Azure Security Center _Basic_ Plan is included free with every Azure subscriptio
 
     **Please note**: If the button has been greyed out, then it is already switched on.
 
-4. The **Security Center - Overview** screen will be displayed. Review the details in the main page and not that the system has already begun to anaylse the working subscription and provide insights and recommendations. As the workshop progresses this screen will refresh as new resources are created and additional security is put into place.
+4. The **Security Center - Overview** screen will be displayed. Review the details in the main page and note that the system has already started to anaylse the working subscription and provide insights and recommendations. As the workshop progresses this screen will refresh as new resources are created and additional security is put into place.
 
 ### 5.2 - Doing more stuff
 
@@ -46,7 +46,7 @@ Azure Security Center _Basic_ Plan is included free with every Azure subscriptio
 15.	Click on **Data collection** and select **All Events** and click on **Save**
 
 
-Go to the **Security Center – Overview** which provides a unified view into the security posture of your hybrid cloud workloads, enabling you to discover and assess the security of your workloads and to identify and mitigate risk. Security Center automatically enables any of your Azure subscriptions not previously onboarded by you or another subscription user to the Free tier.
+Go to the **Security Center – Overview** which provides a unified view into the security posture of your hybrid cloud workloads, enabling you to discover and assess the security of your workloads and to identify and mitigate risk.
 
 You can view and filter the list of subscriptions by clicking the Subscriptions menu item. Security Center will now begin assessing the security of these subscriptions to identify security vulnerabilities. To customize the types of assessments, you can modify the security policy. A security policy defines the desired configuration of your workloads and helps ensure compliance with company or regulatory security requirements.
 
