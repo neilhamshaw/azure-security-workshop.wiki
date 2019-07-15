@@ -7,17 +7,31 @@ To take full advantage of Security Center, you need to complete the steps below 
 Security Center collects data from your Azure VMs and non-Azure computers to monitor for security vulnerabilities and threats. Data is collected using the Microsoft Monitoring Agent, which reads various security-related configurations and event logs from the machine and copies the data to your workspace for analysis. By default, Security Center will create a new workspace for you.
 When automatic provisioning is enabled, Security Center installs the Microsoft Monitoring Agent on all supported Azure VMs and any new ones that are created. Automatic provisioning is strongly recommended.
 
-### 5.1 - Enable your Azure subscription
+### 5.1 - Enable Security Center Standard 30-day trial
 
-1. Sign into the Azure portal.
-2. Navigate to the Security Center blade
-3. Click on **Start Trial** (if you have clicked on Skip, you can click on Getting Started)
+Azure Security Center _Basic_ Plan is included free with every Azure subscription. However, this workshop demonstrates and uses some of the functionality available in the _Standard_ plan. Follow these steps to enable thr trial and start configuring the environment...
 
-![ASC-trial](/images/ASC-trial.png)
+1. From the Azure Portal, select **Security Centre** from the list of options at the far-left of the portal screen. Alternatively, type **Security Centre** in the search bar at the top of the portal window and select it from the drop-down options.
 
-4. Click on **Install agents**, if the button has been grayed out, then it's already set to On
+    ![ASC-trial](/images/lab5/Lab5-ASCGettingStarted.png)
 
-![ASC-agents](/images/ASC-agents.png)
+2. The 'landing' screen for Security Center details some of the enhanced and additional features of the Standard Plan, and it also provides the ability to activate a 30-day trial of Security Center Standard Plan.
+
+    Activate the trial by clicking **Start trial** 
+
+3. The window will switch to the screen mentioning data collection agents similar to below:
+
+    ![ASC-agents](/images/lab5/Lab5-ASCInstallAgents.png)
+
+    Azure Security Center (ASC) has a feature which automatically installs the monitoring agent on all virtual machines deployed and managed by ASC. This is a requirement for later labs, so enable the feature by clicking **Install agents**.
+
+    **Please note**: If the button has been greyed out, then it is already switched on.
+
+4. The **Security Center - Overview** screen will be displayed. Review the details in the main page and not that the system has already begun to anaylse the working subscription and provide insights and recommendations. As the workshop progresses this screen will refresh as new resources are created and additional security is put into place.
+
+### 5.2 - Doing more stuff
+
+
 
 5. Click on **Security policy**
 6. Your subscription (Azure pass) should be listed (if it does not, close your browser session and open a new one)
@@ -43,11 +57,11 @@ Within minutes of launching Security Center the first time, you may see:
 
 Now that you’ve upgraded to the Standard tier, you have access to additional Security Center features, including **adaptive application controls, just in time VM access, security alerts, threat intelligence, automation playbooks**, and more. Note that security alerts will only appear when Security Center detects malicious activity.
 
-![oms global](/images/oms-global.png)
+![oms global](/images/lab5/oms-global.png)
 
 With this new insight into your Azure VMs, Security Center can provide additional recommendations related to system update status, Operating System security configurations, endpoint protection, as well as generate additional security alerts.
 
-![oms recomm](/images/oms-recomm.png)
+![oms recomm](/images/lab5/oms-recomm.png)
 
 << [Back to home page](/README.md)
 
